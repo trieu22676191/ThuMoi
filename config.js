@@ -87,7 +87,7 @@ window.INVITATION_CONFIG = {
     // Tùy chọn: dán URL Google Apps Script hoặc Formspree để lưu phản hồi thực tế khi deploy GitHub Pages
     // Ví dụ: "https://formspree.io/f/xxxxxxxx" hoặc URL Web App của Google Sheets
     endpointUrl:
-      "https://script.google.com/macros/s/AKfycbyFBjBh7p4ECqSIgf0ib5bZv5_YauJEC4cdjCrYrlUltW5AqUYRCWLyRwqNcMJwrjjs/exec",
+      "https://script.google.com/macros/s/AKfycbymUZsAVak0ZOaBCH_5YA3WhiCoyAryaEd11skN8DJpcyvD-DJbnkuczNZTtLZvwMNh/exec",
     successTitle: "Cảm ơn bạn đã xác nhận!",
     successAcceptMessage:
       "Rất mong được đón tiếp bạn trong buổi lễ tốt nghiệp ý nghĩa này.",

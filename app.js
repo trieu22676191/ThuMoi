@@ -1546,10 +1546,12 @@
     loading.textContent = wishesCfg.loadingText || "Đang tải lời chúc...";
     listEl.appendChild(loading);
 
-    fetch(endpoint, {
+    const getUrl = `${endpoint}${endpoint.includes("?") ? "&" : "?"}t=${Date.now()}`;
+    fetch(getUrl, {
       method: "GET",
       mode: "cors",
       credentials: "omit",
+      cache: "no-store",
       redirect: "follow",
     })
       .then((res) => (res.ok ? res.json() : null))
