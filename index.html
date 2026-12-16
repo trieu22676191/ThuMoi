@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Graduation Invitation — Thiệp Mời Tốt Nghiệp</title>
+    <meta
+      name="description"
+      content="Trân trọng kính mời bạn đến tham dự lễ tốt nghiệp — Graduation Ceremony Invitation."
+    />
+    <meta property="og:title" content="Graduation Invitation — Thiệp Mời Tốt Nghiệp" />
+    <meta
+      property="og:description"
+      content="Your presence would make this moment even more special."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Google Fonts with Vietnamese support matching sample typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600&family=Ms+Madi&family=Patrick+Hand&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css?v=14" />
+  </head>
+  <body>
+    <div class="ambient-backdrop" aria-hidden="true"></div>
+
+    <main class="invitation-shell" id="invitation-shell">
+      <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+      <!-- Background Violin Music (always-on autoplay, no toggle button) -->
+      <audio
+        id="bgm-audio"
+        src="./assets/violin-bgm.mp3?v=2"
+        loop
+        autoplay
+        playsinline
+        preload="auto"
+      ></audio>
+
+      <!-- Vertical quick-navigation dots -->
+      <nav class="section-nav" aria-label="Điều hướng trang thiệp">
+        <button
+          type="button"
+          class="section-nav-dot is-active"
+          data-target="section-envelope"
+          aria-label="Phong bì"
+        ></button>
+        <button
+          type="button"
+          class="section-nav-dot"
+          data-target="section-letter"
+          aria-label="Thư ngỏ"
+        ></button>
+        <button
+          type="button"
+          class="section-nav-dot"
+          data-target="section-invitation"
+          aria-label="Thiệp mời chính"
+        ></button>
+        <button
+          type="button"
+          class="section-nav-dot"
+          data-target="section-directions"
+          aria-label="Chỉ đường"
+        ></button>
+        <button
+          type="button"
+          class="section-nav-dot"
+          data-target="section-rsvp"
+          aria-label="Xác thực tham dự"
+        ></button>
+        <button
+          type="button"
+          class="section-nav-dot"
+          data-target="section-notes"
+          aria-label="Một số lưu ý nhỏ"
+        ></button>
+      </nav>
+
+      <!-- =====================================================
+           SECTION 1: LACE ENVELOPE COVER (Image 1)
+           ===================================================== -->
+      <section class="invite-section section-envelope" id="section-envelope">
+        <div
+          class="envelope-stage reveal is-visible"
+          id="envelope-trigger"
+          role="button"
+          tabindex="0"
+          aria-label="Mở thiệp mời tốt nghiệp"
+        >
+          <div class="envelope-visual">
+            <img
+              src="./assets/envelope.png"
+              alt="Phong bì ren thiệp mời tốt nghiệp"
+              class="envelope-img"
+              draggable="false"
+            />
+            <div class="envelope-heart-text">
+              <span class="envelope-title-line1" id="envelope-line1">Graduation</span>
+              <span class="envelope-title-line2" id="envelope-line2">ceremony</span>
+            </div>
+          </div>
+
+          <div class="envelope-hint" id="envelope-hint">
+            <span id="envelope-hint-text">Chạm vào phong bì để mở thiệp</span>
+            <svg
+              class="hint-chevron"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 2: OPEN LETTER (Thư ngỏ)
+           ===================================================== -->
+      <section class="invite-section section-letter" id="section-letter">
+        <article class="lace-card-wrapper reveal" data-lace-card>
+          <svg
+            class="lace-frame-svg"
+            aria-hidden="true"
+            focusable="false"
+          ></svg>
+
+          <div class="lace-card-content letter-card-content">
+            <h2 class="letter-greeting" id="letter-greeting">
+              Gửi bạn của mình,
+            </h2>
+
+            <div class="letter-divider" aria-hidden="true">
+              <span></span>
+              <i>♥</i>
+              <span></span>
+            </div>
+
+            <div class="letter-body" id="letter-body">
+              <p>
+                Sắp tới đây, mình sẽ vinh dự được làm lễ nhận bằng tốt nghiệp
+                tại Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh. Vì
+                bạn là một người bạn tuyệt vời đã luôn đồng hành cùng mình, Ngọc
+                Mỹ rất mong bạn có thể sắp xếp thời gian đến tham dự buổi lễ
+                quan trọng này.
+              </p>
+              <p>
+                Mình trân trọng kính mời bạn đến chung vui và chụp với mình vài
+                kiểu ảnh kỷ niệm nhé.
+              </p>
+            </div>
+
+            <p class="letter-closing" id="letter-closing">
+              Thông tin chi tiết buổi lễ bạn xem phía dưới nhá !
+            </p>
+
+            <div
+              class="hearts-row"
+              id="letter-hearts"
+              aria-hidden="true"
+            ></div>
+
+            <button
+              type="button"
+              class="letter-next-btn"
+              id="letter-next-btn"
+              aria-label="Xem thông tin chi tiết buổi lễ"
+            >
+              <span>Xem chi tiết buổi lễ</span>
+              <svg
+                class="hint-chevron"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- =====================================================
+           SECTION 3: MAIN GRADUATION INVITATION CARD (Image 2)
+           ===================================================== -->
+      <section class="invite-section section-invitation" id="section-invitation">
+        <article class="lace-card-wrapper reveal" data-lace-card>
+          <svg
+            class="lace-frame-svg"
+            aria-hidden="true"
+            focusable="false"
+          ></svg>
+
+          <div class="lace-card-content invitation-card-content">
+            <h1 class="card-script-header" id="inv-header">
+              Graduation Invitation
+            </h1>
+
+            <!-- Maroon Graduation Cap Icon -->
+            <div class="grad-cap-wrap" aria-hidden="true">
+              <svg
+                class="grad-cap-svg"
+                viewBox="0 0 110 76"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <!-- Cap top diamond mortarboard -->
+                <path
+                  d="M55 6L104 24.5L55 43L6 24.5L55 6Z"
+                  fill="#6E2019"
+                />
+                <!-- Subtle rim highlight -->
+                <path
+                  d="M55 43L104 24.5L104 26.8L55 45.3L6 26.8L6 24.5L55 43Z"
+                  fill="#541711"
+                />
+                <!-- Skullcap dome underneath -->
+                <path
+                  d="M27 36.2V51.5C27 56.5 39.5 62.5 55 62.5C70.5 62.5 83 56.5 83 51.5V36.2L55 47.2L27 36.2Z"
+                  fill="#6E2019"
+                />
+                <!-- White separation accent line -->
+                <path
+                  d="M27 35.6L55 46.6L83 35.6"
+                  stroke="#FCF7EF"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <!-- Tassel cord & drop -->
+                <g class="grad-tassel">
+                  <path
+                    d="M55 24.5L22 31.8L20 55"
+                    stroke="#6E2019"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="20" cy="56.5" r="2.6" fill="#6E2019" />
+                  <path
+                    d="M17.2 58.5L22.8 58.5L24.2 69.5C24.2 70.5 22.3 71.2 20 71.2C17.7 71.2 15.8 70.5 15.8 69.5L17.2 58.5Z"
+                    fill="#6E2019"
+                  />
+                </g>
+              </svg>
+            </div>
+
+            <h2 class="graduate-name" id="inv-name">Quỳnh Như</h2>
+
+            <p class="invitation-message" id="inv-message">
+              Your presence would make this<br />moment even more special
+            </p>
+
+            <div class="date-block" aria-label="Thời gian diễn ra buổi lễ">
+              <div class="date-month" id="inv-month">NOVEMBER</div>
+              <div class="date-middle-row">
+                <div class="date-side" id="inv-day-of-week">SUNDAY</div>
+                <div class="date-day-number" id="inv-day-number">07</div>
+                <div class="date-side" id="inv-time">16:30 - 18:30</div>
+              </div>
+              <div class="date-year" id="inv-year">2026</div>
+            </div>
+
+            <p class="venue-text" id="inv-venue">
+              FPT University Ho Chi Minh City
+            </p>
+
+            <div
+              class="hearts-row"
+              id="inv-hearts"
+              aria-hidden="true"
+            ></div>
+          </div>
+
+          <!-- Realistic white peony overlapping bottom-right corner -->
+          <img
+            src="./assets/peony.png"
+            alt=""
+            aria-hidden="true"
+            class="peony-accent"
+            draggable="false"
+          />
+        </article>
+      </section>
+
+      <!-- =====================================================
+           SECTION 3: DIRECTIONS / MAP CARD (Image 3)
+           ===================================================== -->
+      <section class="invite-section section-directions" id="section-directions">
+        <article class="lace-card-wrapper reveal" data-lace-card>
+          <svg
+            class="lace-frame-svg"
+            aria-hidden="true"
+            focusable="false"
+          ></svg>
+
+          <div class="lace-card-content directions-card-content">
+            <h2 class="directions-heading" id="dir-title">Chỉ đường</h2>
+
+            <div class="map-frame-box">
+              <iframe
+                id="dir-map-iframe"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125385.39988965375!2d106.53649417883497!3d10.865248009267857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175293dceb22197%3A0x755bb0f39a48d4a6!2zVHLGsOG7nW5nIMSQ4bqhaSBI4buNYyBHaWFvIFRow7RuZyBW4bqtbiBU4bqjaSBUUC5IQ00!5e0!3m2!1svi!2s!4v1797390806828!5m2!1svi!2s"
+                title="Bản đồ chỉ đường đến Trường Đại học Giao thông vận tải TP.HCM"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+              <a
+                id="dir-map-badge"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="map-open-badge"
+              >
+                Mở Google Maps ↗
+              </a>
+            </div>
+
+            <a
+              id="dir-venue-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="venue-link"
+            >
+              Trường Đại học Giao thông vận tải TP.HCM
+            </a>
+
+            <a
+              id="dir-contact-link"
+              href="tel:0328884404"
+              class="contact-link"
+            >
+              <svg
+                class="contact-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                ></path>
+              </svg>
+              <span id="dir-contact-label">Liên hệ Ngọc Mỹ:</span>
+              <strong id="dir-contact-phone">032 888 4404</strong>
+            </a>
+
+            <div
+              class="hearts-row"
+              id="dir-hearts"
+              aria-hidden="true"
+            ></div>
+          </div>
+        </article>
+
+        <!-- Subtle dark butterfly motifs below map card matching Image 3 -->
+        <div class="butterfly-spacer" aria-hidden="true">
+          <svg class="butterfly-svg butterfly-left" viewBox="0 0 120 100">
+            <path
+              d="M60 44 C52 22, 22 6, 10 20 C2 30, 14 48, 36 52 C18 56, 14 74, 28 82 C42 90, 56 72, 58 58 C62 72, 76 90, 90 82 C104 74, 100 56, 82 52 C104 48, 116 30, 108 20 C96 6, 66 22, 60 44 Z"
+            />
+            <ellipse cx="60" cy="54" rx="2.4" ry="16" />
+            <path
+              d="M59 38 C55 26, 49 20, 44 18 M61 38 C65 26, 71 20, 76 18"
+              fill="none"
+              stroke-width="1.2"
+            />
+          </svg>
+          <svg class="butterfly-svg butterfly-right" viewBox="0 0 120 100">
+            <path
+              d="M60 44 C52 22, 22 6, 10 20 C2 30, 14 48, 36 52 C18 56, 14 74, 28 82 C42 90, 56 72, 58 58 C62 72, 76 90, 90 82 C104 74, 100 56, 82 52 C104 48, 116 30, 108 20 C96 6, 66 22, 60 44 Z"
+            />
+            <ellipse cx="60" cy="54" rx="2.4" ry="16" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 4: RSVP CONFIRMATION FORM (Image 4)
+           ===================================================== -->
+      <section class="invite-section section-rsvp" id="section-rsvp">
+        <div class="reveal">
+          <h2 class="rsvp-title" id="rsvp-title">Xác thực tham dự</h2>
+
+          <div class="rsvp-card">
+            <form id="rsvp-form" novalidate>
+              <div class="rsvp-field">
+                <label class="rsvp-label" for="guest-name" id="rsvp-name-label">
+                  Họ tên bạn
+                </label>
+                <input
+                  type="text"
+                  id="guest-name"
+                  name="guestName"
+                  class="rsvp-input"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              <div class="rsvp-field">
+                <span class="rsvp-label" id="rsvp-attendance-label">
+                  Bạn sẽ đến tham dự chứ?
+                </span>
+                <div class="attendance-options" role="radiogroup" aria-labelledby="rsvp-attendance-label">
+                  <label class="attendance-option" data-option="accept">
+                    <input
+                      type="radio"
+                      name="attendance"
+                      value="accept"
+                      required
+                    />
+                    <span class="attendance-option-label" id="rsvp-accept-label">
+                      Joyfully accepts
+                    </span>
+                    <span class="attendance-check" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </span>
+                  </label>
+
+                  <label class="attendance-option" data-option="decline">
+                    <input
+                      type="radio"
+                      name="attendance"
+                      value="decline"
+                      required
+                    />
+                    <span class="attendance-option-label" id="rsvp-decline-label">
+                      Regretfully declines
+                    </span>
+                    <span class="attendance-check" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="rsvp-field">
+                <label class="rsvp-label" for="guest-message" id="rsvp-message-label">
+                  Lời nhắn
+                </label>
+                <textarea
+                  id="guest-message"
+                  name="message"
+                  class="rsvp-textarea"
+                  rows="3"
+                ></textarea>
+              </div>
+
+              <div class="rsvp-error" id="rsvp-error" role="alert"></div>
+
+              <button type="submit" class="rsvp-submit-btn" id="rsvp-submit-btn">
+                xác nhận
+              </button>
+
+              <p class="rsvp-footer-note" id="rsvp-footer-note">
+                Phản hồi của bạn sẽ được gửi trực tiếp đến tân cử nhân. Không cần gửi mật khẩu.
+              </p>
+            </form>
+
+            <!-- Confirmation view after submission -->
+            <div class="rsvp-success" id="rsvp-success" aria-live="polite">
+              <div class="rsvp-success-icon" aria-hidden="true">
+                <svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h3 id="rsvp-success-title">Cảm ơn bạn đã xác nhận!</h3>
+              <p id="rsvp-success-text"></p>
+              <div class="rsvp-success-actions">
+                <button
+                  type="button"
+                  class="rsvp-notes-btn"
+                  id="rsvp-notes-btn"
+                  style="display: none"
+                >
+                  <span id="rsvp-notes-btn-text">Xem một số lưu ý nhỏ</span>
+                  <svg
+                    class="hint-chevron"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <button type="button" class="rsvp-reset-btn" id="rsvp-reset-btn">
+                  Gửi phản hồi khác
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SECTION 6: SMALL NOTES FOR GUESTS (Một số lưu ý nhỏ)
+           ===================================================== -->
+      <section class="invite-section section-notes" id="section-notes">
+        <article class="lace-card-wrapper reveal" data-lace-card>
+          <svg
+            class="lace-frame-svg"
+            aria-hidden="true"
+            focusable="false"
+          ></svg>
+
+          <div class="lace-card-content notes-card-content">
+            <h2 class="notes-title" id="notes-title">Một số lưu ý nhỏ</h2>
+            <p class="notes-subtitle" id="notes-subtitle">
+              để thuận tiện hơn trong ngày vui ấy
+            </p>
+
+            <div class="letter-divider" aria-hidden="true">
+              <span></span>
+              <i>♥</i>
+              <span></span>
+            </div>
+
+            <ul class="notes-list" id="notes-list"></ul>
+
+            <p class="notes-closing" id="notes-closing">
+              Rất mong được đón tiếp bạn trong ngày đặc biệt này. Trân trọng!
+            </p>
+
+            <div
+              class="hearts-row"
+              id="notes-hearts"
+              aria-hidden="true"
+            ></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="./config.js?v=14"></script>
+    <script src="./app.js?v=14"></script>
+  </body>
+</html>
