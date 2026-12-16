@@ -44,14 +44,40 @@ function getOrCreateSheet_() {
   return sheet;
 }
 
-function doGet() {
+function doGet(e) {
   try {
     const sheet = getOrCreateSheet_();
     const lastRow = sheet.getLastRow();
-    const wishes = [];
+    const mode = e && e.parameter && e.parameter.mode ? String(e.parameter.mode) : "";
 
+    // Chế độ quản trị (?mode=admin): trả toàn bộ danh sách để chủ thiệp xem ai đã phản hồi
+    if (mode === "admin") {
+      const responses = [];
+      if (lastRow > 1) {
+        const rows = sheet.getRange(2, 1, lastRow - 1, 4).getDisplayValues();
+        for (let i = rows.length - 1; i >= 0; i--) {
+          const time = String(rows[i][0] || "").trim();
+          const name = String(rows[i][1] || "").trim();
+          const attendance = String(rows[i][2] || "").trim();
+          const message = String(rows[i][3] || "").trim();
+          if (name || attendance || message) {
+            responses.push({ time, name, attendance, message });
+          }
+        }
+      }
+      return ContentService.createTextOutput(
+        JSON.stringify({
+          ok: true,
+          mode: "admin",
+          total: responses.length,
+          responses: responses,
+        })
+      ).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // Mặc định (công khai cho Trang 7): chỉ trả cột 4 (Lời nhắn), ẩn danh hoàn toàn
+    const wishes = [];
     if (lastRow > 1) {
-      // Chỉ đọc cột 4 (Lời nhắn), không trả về họ tên hay thông tin cá nhân
       const values = sheet.getRange(2, 4, lastRow - 1, 1).getValues();
       for (let i = values.length - 1; i >= 0; i--) {
         const msg = String(values[i][0] || "").trim();
@@ -70,7 +96,7 @@ function doGet() {
     ).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService.createTextOutput(
-      JSON.stringify({ ok: false, error: String(err), wishes: [] })
+      JSON.stringify({ ok: false, error: String(err), wishes: [], responses: [] })
     ).setMimeType(ContentService.MimeType.JSON);
   }
 }

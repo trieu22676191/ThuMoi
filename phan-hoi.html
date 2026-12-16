@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Danh sách đã phản hồi — Thiệp Mời Tốt Nghiệp</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-tint-1: rgba(5, 7, 11, 0.74);
+        --bg-tint-2: rgba(5, 7, 11, 0.88);
+        --card-bg: rgba(252, 247, 239, 0.96);
+        --accent: #68211b;
+        --accent-dark: #4f1712;
+        --accent-soft: #7f342d;
+        --btn-bg: #252b42;
+        --btn-hover: #1a1f32;
+        --border: rgba(104, 33, 27, 0.16);
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        background:
+          linear-gradient(var(--bg-tint-1), var(--bg-tint-2)),
+          url("./assets/bg-floral.jpg") center / cover fixed no-repeat;
+        color: #fcf7ef;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        padding: 32px 16px 56px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: 780px;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+
+      .title {
+        font-family: "Great Vibes", cursive;
+        font-size: clamp(2.35rem, 8vw, 3.2rem);
+        font-weight: 400;
+        color: #fffaf0;
+        text-shadow: 0 3px 18px rgba(255, 250, 240, 0.25);
+        margin-bottom: 6px;
+      }
+
+      .subtitle {
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.78rem;
+        letter-spacing: 0.06em;
+        color: rgba(252, 247, 239, 0.76);
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .stat-card {
+        background: var(--card-bg);
+        color: var(--accent-dark);
+        border-radius: 12px;
+        padding: 14px 10px;
+        text-align: center;
+        border: 1px solid var(--border);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      }
+
+      .stat-num {
+        display: block;
+        font-family: "Montserrat", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--accent-dark);
+        line-height: 1.1;
+      }
+
+      .stat-card.stat-accept .stat-num {
+        color: #166534;
+      }
+
+      .stat-card.stat-decline .stat-num {
+        color: #9a3412;
+      }
+
+      .stat-label {
+        display: block;
+        margin-top: 4px;
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--accent-soft);
+      }
+
+      .toolbar {
+        background: var(--card-bg);
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin-bottom: 16px;
+        border: 1px solid var(--border);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .toolbar-top {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .search-input {
+        flex: 1;
+        height: 38px;
+        border-radius: 999px;
+        border: 1px solid rgba(104, 33, 27, 0.25);
+        padding: 0 15px;
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.8rem;
+        color: #222;
+        background: #ffffff;
+        outline: none;
+      }
+
+      .search-input:focus {
+        border-color: var(--btn-bg);
+      }
+
+      .refresh-btn {
+        height: 38px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: none;
+        background: var(--btn-bg);
+        color: #ffffff;
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.2s ease, transform 0.15s ease;
+      }
+
+      .refresh-btn:hover {
+        background: var(--btn-hover);
+      }
+
+      .refresh-btn:disabled {
+        opacity: 0.65;
+        cursor: wait;
+      }
+
+      .filter-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .filter-tab {
+        padding: 6px 13px;
+        border-radius: 999px;
+        border: 1px solid rgba(104, 33, 27, 0.26);
+        background: transparent;
+        color: var(--accent-dark);
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.72rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .filter-tab.is-active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      .notice-banner {
+        display: none;
+        margin-bottom: 14px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        background: #fff7ed;
+        border: 1px solid #fdba74;
+        color: #9a3412;
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.76rem;
+        line-height: 1.5;
+      }
+
+      .notice-banner.is-visible {
+        display: block;
+      }
+
+      .list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .response-card {
+        background: var(--card-bg);
+        color: var(--accent-dark);
+        border-radius: 14px;
+        padding: 16px 18px;
+        border: 1px solid var(--border);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      }
+
+      .response-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .guest-name-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .guest-num {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: rgba(104, 33, 27, 0.1);
+        color: var(--accent);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.7rem;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .guest-name {
+        font-size: 1.35rem;
+        font-weight: 700;
+        line-height: 1.15;
+        color: var(--accent-dark);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.68rem;
+        font-weight: 600;
+      }
+
+      .badge-accept {
+        background: #dcfce7;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+      }
+
+      .badge-decline {
+        background: #fee2e2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+      }
+
+      .badge-other {
+        background: #f3f4f6;
+        color: #374151;
+        border: 1px solid #e5e7eb;
+      }
+
+      .response-time {
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.68rem;
+        color: var(--accent-soft);
+        margin-bottom: 8px;
+      }
+
+      .response-msg {
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: rgba(104, 33, 27, 0.045);
+        border-left: 3px solid var(--accent);
+        font-size: 1.06rem;
+        font-weight: 600;
+        line-height: 1.5;
+        color: var(--accent-dark);
+        white-space: pre-line;
+      }
+
+      .response-no-msg {
+        font-size: 0.94rem;
+        font-style: italic;
+        color: rgba(79, 23, 18, 0.58);
+      }
+
+      .state-box {
+        background: var(--card-bg);
+        color: var(--accent-dark);
+        border-radius: 14px;
+        padding: 32px 20px;
+        text-align: center;
+        font-size: 1.12rem;
+        font-weight: 600;
+        border: 1px solid var(--border);
+      }
+
+      .footer-nav {
+        margin-top: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+      }
+
+      .footer-nav a {
+        color: rgba(252, 247, 239, 0.88);
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.78rem;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      @media (max-width: 560px) {
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <h1 class="title">Danh sách phản hồi</h1>
+        <p class="subtitle" id="page-subtitle">
+          Theo dõi trực tiếp khách mời đã xác nhận từ Google Sheets
+        </p>
+      </header>
+
+      <section class="stats-grid" aria-label="Thống kê phản hồi">
+        <div class="stat-card">
+          <span class="stat-num" id="stat-total">0</span>
+          <span class="stat-label">Tổng phản hồi</span>
+        </div>
+        <div class="stat-card stat-accept">
+          <span class="stat-num" id="stat-accept">0</span>
+          <span class="stat-label">Sẽ tham dự</span>
+        </div>
+        <div class="stat-card stat-decline">
+          <span class="stat-num" id="stat-decline">0</span>
+          <span class="stat-label">Báo bận</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="stat-wishes">0</span>
+          <span class="stat-label">Có lời chúc</span>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <div class="toolbar-top">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Tìm theo tên hoặc lời nhắn..."
+            aria-label="Tìm theo tên hoặc lời nhắn"
+          />
+          <button type="button" id="refresh-btn" class="refresh-btn">
+            Làm mới ↻
+          </button>
+        </div>
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="filter-tab is-active" data-filter="all">
+            Tất cả
+          </button>
+          <button type="button" class="filter-tab" data-filter="accept">
+            Sẽ tham dự
+          </button>
+          <button type="button" class="filter-tab" data-filter="decline">
+            Báo bận
+          </button>
+          <button type="button" class="filter-tab" data-filter="wish">
+            Có lời chúc
+          </button>
+        </div>
+      </section>
+
+      <div class="notice-banner" id="notice-banner"></div>
+
+      <section class="list" id="responses-list" aria-live="polite">
+        <div class="state-box">Đang tải danh sách phản hồi từ Google Sheets...</div>
+      </section>
+
+      <nav class="footer-nav">
+        <a href="./index.html">← Quay lại thiệp mời</a>
+        <a href="./ThiepMoiCaNhan/index.html">Quản lý thiệp cá nhân →</a>
+      </nav>
+    </main>
+
+    <script src="./config.js?v=27"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        const cfg = window.INVITATION_CONFIG || {};
+        const endpoint = (cfg.rsvp && cfg.rsvp.endpointUrl ? cfg.rsvp.endpointUrl : "").trim();
+        const acceptLabelCfg = (cfg.rsvp?.acceptOption?.label || "Tất nhiên mình sẽ đến").toLowerCase();
+        const declineLabelCfg = (cfg.rsvp?.declineOption?.label || "Ôi hôm đó mình bận mất rồi").toLowerCase();
+
+        const listEl = document.getElementById("responses-list");
+        const noticeEl = document.getElementById("notice-banner");
+        const searchInput = document.getElementById("search-input");
+        const refreshBtn = document.getElementById("refresh-btn");
+        const filterTabs = document.querySelectorAll(".filter-tab");
+
+        let allItems = [];
+        let activeFilter = "all";
+
+        if (cfg.invitation?.graduateName) {
+          document.getElementById("page-subtitle").textContent =
+            `Theo dõi phản hồi tham dự lễ tốt nghiệp — ${cfg.invitation.graduateName}`;
+        }
+
+        function classifyAttendance(att) {
+          const low = String(att || "").toLowerCase();
+          if (
+            low.includes("đến") ||
+            low.includes("accept") ||
+            low.includes("tham dự") ||
+            (acceptLabelCfg && low === acceptLabelCfg)
+          ) {
+            return "accept";
+          }
+          if (
+            low.includes("bận") ||
+            low.includes("decline") ||
+            low.includes("không") ||
+            (declineLabelCfg && low === declineLabelCfg)
+          ) {
+            return "decline";
+          }
+          return "other";
+        }
+
+        function updateStats(items) {
+          let accept = 0;
+          let decline = 0;
+          let wishes = 0;
+          items.forEach((item) => {
+            const type = classifyAttendance(item.attendance);
+            if (type === "accept") accept++;
+            else if (type === "decline") decline++;
+            if (item.message) wishes++;
+          });
+          document.getElementById("stat-total").textContent = items.length;
+          document.getElementById("stat-accept").textContent = accept;
+          document.getElementById("stat-decline").textContent = decline;
+          document.getElementById("stat-wishes").textContent = wishes;
+        }
+
+        function renderList() {
+          const query = (searchInput.value || "").trim().toLowerCase();
+          const filtered = allItems.filter((item) => {
+            const type = classifyAttendance(item.attendance);
+            if (activeFilter === "accept" && type !== "accept") return false;
+            if (activeFilter === "decline" && type !== "decline") return false;
+            if (activeFilter === "wish" && !item.message) return false;
+
+            if (query) {
+              const hay = `${item.name} ${item.attendance} ${item.message} ${item.time}`.toLowerCase();
+              if (!hay.includes(query)) return false;
+            }
+            return true;
+          });
+
+          listEl.innerHTML = "";
+
+          if (!filtered.length) {
+            const empty = document.createElement("div");
+            empty.className = "state-box";
+            empty.textContent = allItems.length
+              ? "Không tìm thấy phản hồi nào khớp bộ lọc hiện tại."
+              : "Chưa có phản hồi nào trong Google Sheets.";
+            listEl.appendChild(empty);
+            return;
+          }
+
+          filtered.forEach((item, idx) => {
+            const type = classifyAttendance(item.attendance);
+            const card = document.createElement("article");
+            card.className = "response-card";
+
+            const header = document.createElement("div");
+            header.className = "response-header";
+
+            const nameWrap = document.createElement("div");
+            nameWrap.className = "guest-name-wrap";
+
+            const num = document.createElement("span");
+            num.className = "guest-num";
+            num.textContent = String(filtered.length - idx).padStart(2, "0");
+
+            const nameEl = document.createElement("h2");
+            nameEl.className = "guest-name";
+            nameEl.textContent = item.name || "(Không ghi tên)";
+
+            nameWrap.appendChild(num);
+            nameWrap.appendChild(nameEl);
+
+            const badge = document.createElement("span");
+            badge.className = `badge badge-${type}`;
+            badge.textContent =
+              item.attendance ||
+              (type === "accept" ? "Sẽ tham dự" : type === "decline" ? "Báo bận" : "Đã phản hồi");
+
+            header.appendChild(nameWrap);
+            header.appendChild(badge);
+            card.appendChild(header);
+
+            if (item.time) {
+              const timeEl = document.createElement("p");
+              timeEl.className = "response-time";
+              timeEl.textContent = `Gửi lúc: ${item.time}`;
+              card.appendChild(timeEl);
+            }
+
+            if (item.message) {
+              const msgEl = document.createElement("p");
+              msgEl.className = "response-msg";
+              msgEl.textContent = item.message;
+              card.appendChild(msgEl);
+            } else {
+              const noMsg = document.createElement("p");
+              noMsg.className = "response-no-msg";
+              noMsg.textContent = "Không để lại lời nhắn.";
+              card.appendChild(noMsg);
+            }
+
+            listEl.appendChild(card);
+          });
+        }
+
+        async function loadResponses() {
+          noticeEl.classList.remove("is-visible");
+          if (!endpoint) {
+            listEl.innerHTML =
+              '<div class="state-box">Chưa cấu hình endpointUrl trong config.js.</div>';
+            return;
+          }
+
+          refreshBtn.disabled = true;
+          refreshBtn.textContent = "Đang tải...";
+
+          try {
+            const url = `${endpoint}${endpoint.includes("?") ? "&" : "?"}mode=admin&t=${Date.now()}`;
+            const res = await fetch(url, {
+              method: "GET",
+              mode: "cors",
+              credentials: "omit",
+              cache: "no-store",
+              redirect: "follow",
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+
+            if (!data || !Array.isArray(data.responses)) {
+              noticeEl.innerHTML =
+                "<strong>Cần cập nhật Google Apps Script:</strong> Link Web App hiện tại chưa bật chế độ <code>?mode=admin</code>. Hãy dán lại code mới từ file <code>google-apps-script.gs</code> vào Apps Script → <strong>Triển khai → Quản lý bản triển khai → Chỉnh sửa → Phiên bản mới → Triển khai</strong> rồi bấm <strong>Làm mới</strong>.";
+              noticeEl.classList.add("is-visible");
+              allItems = [];
+              updateStats(allItems);
+              renderList();
+              return;
+            }
+
+            allItems = data.responses;
+            updateStats(allItems);
+            renderList();
+          } catch (err) {
+            listEl.innerHTML = `<div class="state-box">Không tải được dữ liệu (${err.message || "Lỗi mạng"}). Vui lòng bấm Làm mới thử lại.</div>`;
+          } finally {
+            refreshBtn.disabled = false;
+            refreshBtn.textContent = "Làm mới ↻";
+          }
+        }
+
+        filterTabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            filterTabs.forEach((t) => t.classList.remove("is-active"));
+            tab.classList.add("is-active");
+            activeFilter = tab.getAttribute("data-filter") || "all";
+            renderList();
+          });
+        });
+
+        searchInput.addEventListener("input", renderList);
+        refreshBtn.addEventListener("click", loadResponses);
+
+        loadResponses();
+      })();
+    </script>
+  </body>
+</html>

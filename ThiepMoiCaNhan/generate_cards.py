@@ -288,6 +288,8 @@ def build_directory_index(guest_records: list[dict]) -> str:
       </section>
       <div class="back-row">
         <a class="back-link" href="../index.html">← Quay lại thiệp mời bản chung</a>
+        &nbsp;&nbsp;·&nbsp;&nbsp;
+        <a class="back-link" href="../phan-hoi.html">Xem danh sách đã phản hồi →</a>
       </div>
     </main>
     <script>
