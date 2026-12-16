@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Danh sách Thiệp Mời Cá Nhân — Ngọc Mỹ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        background:
+          linear-gradient(rgba(5, 7, 11, 0.72), rgba(5, 7, 11, 0.86)),
+          url("../assets/bg-floral.jpg") center / cover fixed no-repeat;
+        color: #fcf7ef;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        padding: 36px 16px 56px;
+        display: flex;
+        justify-content: center;
+      }
+      .wrap {
+        width: 100%;
+        max-width: 720px;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 28px;
+      }
+      .title {
+        font-family: "Great Vibes", cursive;
+        font-size: clamp(2.4rem, 8vw, 3.3rem);
+        font-weight: 400;
+        color: #fffaf0;
+        text-shadow: 0 3px 18px rgba(255, 250, 240, 0.25);
+        margin-bottom: 6px;
+      }
+      .subtitle {
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
+        color: rgba(252, 247, 239, 0.75);
+      }
+      .list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .guest-item {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: rgba(252, 247, 239, 0.96);
+        color: #4f1712;
+        border: 1px solid rgba(104, 33, 27, 0.16);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      }
+      .guest-meta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .guest-index {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(104, 33, 27, 0.1);
+        color: #68211b;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.78rem;
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+      .guest-name {
+        font-size: 1.45rem;
+        font-weight: 700;
+        line-height: 1.15;
+        color: #4f1712;
+      }
+      .guest-file {
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.7rem;
+        color: #7f342d;
+        margin-top: 2px;
+      }
+      .guest-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.74rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+      }
+      .btn:active { transform: scale(0.97); }
+      .btn-primary {
+        background: #252b42;
+        color: #ffffff;
+        border: 1px solid #252b42;
+      }
+      .btn-primary:hover { background: #1a1f32; }
+      .btn-ghost {
+        background: transparent;
+        color: #68211b;
+        border: 1px solid rgba(104, 33, 27, 0.35);
+      }
+      .btn-ghost:hover {
+        background: rgba(104, 33, 27, 0.08);
+        border-color: #68211b;
+      }
+      .btn-ghost.is-copied {
+        background: #68211b;
+        color: #ffffff;
+        border-color: #68211b;
+      }
+      .back-row {
+        margin-top: 24px;
+        text-align: center;
+      }
+      .back-link {
+        color: rgba(252, 247, 239, 0.85);
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.78rem;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <h1 class="title">Thiệp Mời Cá Nhân</h1>
+        <p class="subtitle">Danh sách 8 thiệp riêng để gửi từng người bạn — Ngọc Mỹ</p>
+      </header>
+      <section class="list">
+            <article class="guest-item">
+              <div class="guest-meta">
+                <span class="guest-index">01</span>
+                <div>
+                  <h2 class="guest-name">Kim Truyền</h2>
+                  <p class="guest-file">kim-truyen.html</p>
+                </div>
+              </div>
+              <div class="guest-actions">
+                <a class="btn btn-primary" href="./kim-truyen.html" target="_blank" rel="noopener">Mở thiệp ↗</a>
+                <button type="button" class="btn btn-ghost" data-copy="https://trieu22676191.github.io/ThuMoi/ThiepMoiCaNhan/kim-truyen.html">Copy link</button>
+                <button type="button" class="btn btn-ghost" data-copy="Chào Kim Truyền nha, sắp tới Ngọc Mỹ làm lễ tốt nghiệp tại Trường ĐH Giao thông vận tải TP.HCM. Mình gửi Kim Truyền tấm thiệp mời nhỏ này, mong Kim Truyền sắp xếp đến chung vui và chụp ảnh kỷ niệm cùng mình nhé: https://trieu22676191.github.io/ThuMoi/ThiepMoiCaNhan/kim-truyen.html">Copy lời mời</button>
+              </div>
+            </article>
+            <article class="guest-item">
+              <div class="guest-meta">
+                <span class="guest-index">02</span>
+                <div>
+                  <h2 class="guest-name">Phú Triệu</h2>
+                  <p class="guest-file">phu-trieu.html</p>
+                </div>
+              </div>
+              <div class="guest-actions">
+                <a class="btn btn-primary" href="./phu-trieu.html" target="_blank" rel="noopener">Mở thiệp ↗</a>
+                <button type="button" class="btn btn-ghost" data-copy="https://trieu22676191.github.io/ThuMoi/ThiepMoiCaNhan/phu-trieu.html">Copy link</button>
+                <button type="button" class="btn btn-ghost" data-copy="Chào Phú Triệu nha, sắp tới Ngọc Mỹ làm lễ tốt nghiệp tại Trường ĐH Giao thông vận tải TP.HCM. Mình gửi Phú Triệu tấm thiệp mời nhỏ này, mong Phú Triệu sắp xếp đến chung vui và chụp ảnh kỷ niệm cùng mình nhé: https://trieu22676191.github.io/ThuMoi/ThiepMoiCaNhan/phu-trieu.html">Copy lời mời</button>
+              </div>
+            </article>
+            <article class="guest-item">
+              <div class="guest-meta">
+                <span class="guest-index">03</span>
+                <div>
+                  <h2 class="guest-name">Hải Đăng</h2>
+                  <p class="guest-file">hai-dang.html</p>
+                </div>
+              </div>
+              <div class="guest-actions">
+                <a class="btn btn-primary" href="./hai-dang.html" target="_blank" rel="noopener">Mở thiệp ↗</a>
+                <button type="button" class="btn btn-ghost" data-copy="https://trieu22676191.github.io/ThuMoi/ThiepMoiCaNhan/hai-dang.html">Copy link</button>
+                <button type="button" class="btn btn-ghost" data-copy="Chào Hải Đăng nha, sắp tới Ngọc Mỹ làm lễ tốt nghiệp tại Trường ĐH Giao thông vận tải TP.HCM. Mình gửi Hải Đăng tấm thiệp mời nhỏ này, mong Hải Đăng sắp xếp đến chung vui và chụp ảnh kỷ niệm cùng mình nhé: https://trieu22676191.github.io/ThuMoi/ThiepMoiCaNhan/hai-dang.html">Copy lời mời</button>
+              </div>
+            </article>
+            <article class="guest-item">
+              <div class="guest-meta">
+                <span class="guest-index">04</span>
+                <div>
+                  <h2 class="guest-name">Vĩnh Kỳ</h2>
+                  <p class="guest-file">vinh-ky.html</p>
+                </div>
+              </div>
+              <div class="guest-actions">
+                <a class="btn btn-primary" href="./vinh-ky.html" target="_blank" rel="noopener">Mở thiệp ↗</a>
+                <button type="button" class="btn btn-ghost" data-copy="https://trieu22676191.github.io/ThuMoi/ThiepMoiCaNhan/vinh-ky.html">Copy link</button>
+                <button type="button" class="btn btn-ghost" data-copy="Chào Vĩnh Kỳ nha, sắp tới Ngọc Mỹ làm lễ tốt nghiệp tại Trường ĐH Giao thông vận tải TP.HCM. Mình gửi Vĩnh Kỳ tấm thiệp mời nhỏ này, mong Vĩnh Kỳ sắp xếp đến chung vui và chụp ảnh kỷ niệm cùng mình nhé: https://trieu22676191.github.io/ThuMoi/ThiepMoiCaNhan/vinh-ky.html">Copy lời mời</button>
+              </div>
+            </article>
+            <article class="guest-item">
+              <div class="guest-meta">
+                <span class="guest-index">05</span>
+                <div>
+                  <h2 class="guest-name">Hoàng Sơn</h2>
+                  <p class="guest-file">hoang-son.html</p>
+                </div>
+              </div>
+              <div class="guest-actions">
+                <a class="btn btn-primary" href="./hoang-son.html" target="_blank" rel="noopener">Mở thiệp ↗</a>
+                <button type="button" class="btn btn-ghost" data-copy="https://trieu22676191.github.io/ThuMoi/ThiepMoiCaNhan/hoang-son.html">Copy link</button>
+                <button type="button" class="btn btn-ghost" data-copy="Chào Hoàng Sơn nha, sắp tới Ngọc Mỹ làm lễ tốt nghiệp tại Trường ĐH Giao thông vận tải TP.HCM. Mình gửi Hoàng Sơn tấm thiệp mời nhỏ này, mong Hoàng Sơn sắp xếp đến chung vui và chụp ảnh kỷ niệm cùng mình nhé: https://trieu22676191.github.io/ThuMoi/ThiepMoiCaNhan/hoang-son.html">Copy lời mời</button>
+              </div>
+            </article>
+            <article class="guest-item">
+              <div class="guest-meta">
+                <span class="guest-index">06</span>
+                <div>
+                  <h2 class="guest-name">Minh Thư</h2>
+                  <p class="guest-file">minh-thu.html</p>
+                </div>
+              </div>
+              <div class="guest-actions">
+                <a class="btn btn-primary" href="./minh-thu.html" target="_blank" rel="noopener">Mở thiệp ↗</a>
+                <button type="button" class="btn btn-ghost" data-copy="https://trieu22676191.github.io/ThuMoi/ThiepMoiCaNhan/minh-thu.html">Copy link</button>
+                <button type="button" class="btn btn-ghost" data-copy="Chào Minh Thư nha, sắp tới Ngọc Mỹ làm lễ tốt nghiệp tại Trường ĐH Giao thông vận tải TP.HCM. Mình gửi Minh Thư tấm thiệp mời nhỏ này, mong Minh Thư sắp xếp đến chung vui và chụp ảnh kỷ niệm cùng mình nhé: https://trieu22676191.github.io/ThuMoi/ThiepMoiCaNhan/minh-thu.html">Copy lời mời</button>
+              </div>
+            </article>
+            <article class="guest-item">
+              <div class="guest-meta">
+                <span class="guest-index">07</span>
+                <div>
+                  <h2 class="guest-name">Minh Trang</h2>
+                  <p class="guest-file">minh-trang.html</p>
+                </div>
+              </div>
+              <div class="guest-actions">
+                <a class="btn btn-primary" href="./minh-trang.html" target="_blank" rel="noopener">Mở thiệp ↗</a>
+                <button type="button" class="btn btn-ghost" data-copy="https://trieu22676191.github.io/ThuMoi/ThiepMoiCaNhan/minh-trang.html">Copy link</button>
+                <button type="button" class="btn btn-ghost" data-copy="Chào Minh Trang nha, sắp tới Ngọc Mỹ làm lễ tốt nghiệp tại Trường ĐH Giao thông vận tải TP.HCM. Mình gửi Minh Trang tấm thiệp mời nhỏ này, mong Minh Trang sắp xếp đến chung vui và chụp ảnh kỷ niệm cùng mình nhé: https://trieu22676191.github.io/ThuMoi/ThiepMoiCaNhan/minh-trang.html">Copy lời mời</button>
+              </div>
+            </article>
+            <article class="guest-item">
+              <div class="guest-meta">
+                <span class="guest-index">08</span>
+                <div>
+                  <h2 class="guest-name">Diễm Quỳnh</h2>
+                  <p class="guest-file">diem-quynh.html</p>
+                </div>
+              </div>
+              <div class="guest-actions">
+                <a class="btn btn-primary" href="./diem-quynh.html" target="_blank" rel="noopener">Mở thiệp ↗</a>
+                <button type="button" class="btn btn-ghost" data-copy="https://trieu22676191.github.io/ThuMoi/ThiepMoiCaNhan/diem-quynh.html">Copy link</button>
+                <button type="button" class="btn btn-ghost" data-copy="Chào Diễm Quỳnh nha, sắp tới Ngọc Mỹ làm lễ tốt nghiệp tại Trường ĐH Giao thông vận tải TP.HCM. Mình gửi Diễm Quỳnh tấm thiệp mời nhỏ này, mong Diễm Quỳnh sắp xếp đến chung vui và chụp ảnh kỷ niệm cùng mình nhé: https://trieu22676191.github.io/ThuMoi/ThiepMoiCaNhan/diem-quynh.html">Copy lời mời</button>
+              </div>
+            </article>
+      </section>
+      <div class="back-row">
+        <a class="back-link" href="../index.html">← Quay lại thiệp mời bản chung</a>
+      </div>
+    </main>
+    <script>
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const text = btn.getAttribute("data-copy");
+          const original = btn.textContent;
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = "Đã copy ✓";
+            btn.classList.add("is-copied");
+            setTimeout(() => {
+              btn.textContent = original;
+              btn.classList.remove("is-copied");
+            }, 1600);
+          } catch (_) {
+            window.prompt("Sao chép nội dung bên dưới:", text);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

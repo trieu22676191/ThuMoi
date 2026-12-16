@@ -2,6 +2,28 @@
   "use strict";
 
   const cfg = window.INVITATION_CONFIG || {};
+  const guestOverride = window.GUEST_INVITE || null;
+
+  function resolveGuestName() {
+    if (guestOverride && typeof guestOverride.name === "string" && guestOverride.name.trim()) {
+      return guestOverride.name.trim();
+    }
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get("to") || params.get("guest") || "").trim();
+      if (q) return q;
+    } catch (_) {}
+    return "";
+  }
+
+  function resolveAssetPath(path) {
+    if (!path || typeof path !== "string") return path;
+    const base = guestOverride && guestOverride.assetBase ? guestOverride.assetBase : "";
+    if (base && path.startsWith("./")) {
+      return base + path.slice(2);
+    }
+    return path;
+  }
 
   /* =========================================================
      1. POPULATE CONTENT FROM config.js
@@ -151,6 +173,38 @@
 
       setText("notes-closing", cfg.notes.closing);
       renderHearts("notes-hearts", cfg.notes.heartsCount);
+    }
+
+    // Personalize invitation when opened for a specific guest
+    const guestName = resolveGuestName();
+    if (guestName) {
+      const graduate = cfg.invitation?.graduateName || "Ngọc Mỹ";
+      document.title = `Thiệp mời tốt nghiệp gửi ${guestName} — ${graduate}`;
+
+      // 1. Envelope personal badge
+      const envGuestBadge = document.getElementById("envelope-guest-badge");
+      const envGuestName = document.getElementById("envelope-guest-name");
+      if (envGuestBadge && envGuestName) {
+        envGuestName.textContent = guestName;
+        envGuestBadge.style.display = "block";
+      }
+
+      // 2. Open Letter personalized greeting
+      setText("letter-greeting", `Gửi ${guestName},`);
+
+      // 3. Main Invitation subtle personal line
+      const invGuestLine = document.getElementById("inv-guest-line");
+      const invGuestName = document.getElementById("inv-guest-name");
+      if (invGuestLine && invGuestName) {
+        invGuestName.textContent = guestName;
+        invGuestLine.style.display = "block";
+      }
+
+      // 4. Pre-fill RSVP guest name for 1-tap confirmation
+      const rsvpNameInput = document.getElementById("guest-name");
+      if (rsvpNameInput && !rsvpNameInput.value) {
+        rsvpNameInput.value = guestName;
+      }
     }
   }
 
@@ -709,8 +763,9 @@
       return;
     }
 
-    if (audio.getAttribute("src") !== musicCfg.src) {
-      audio.src = musicCfg.src;
+    const resolvedMusicSrc = resolveAssetPath(musicCfg.src);
+    if (audio.getAttribute("src") !== resolvedMusicSrc) {
+      audio.src = resolvedMusicSrc;
     }
     audio.loop = true;
 

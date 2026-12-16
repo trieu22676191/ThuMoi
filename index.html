@@ -23,7 +23,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="./styles.css?v=14" />
+    <link rel="stylesheet" href="./styles.css?v=15" />
   </head>
   <body>
     <div class="ambient-backdrop" aria-hidden="true"></div>
@@ -103,6 +103,15 @@
               <span class="envelope-title-line1" id="envelope-line1">Graduation</span>
               <span class="envelope-title-line2" id="envelope-line2">ceremony</span>
             </div>
+          </div>
+
+          <div
+            class="envelope-guest-badge"
+            id="envelope-guest-badge"
+            style="display: none"
+          >
+            <span class="envelope-guest-label">Trân trọng kính mời</span>
+            <span class="envelope-guest-name" id="envelope-guest-name"></span>
           </div>
 
           <div class="envelope-hint" id="envelope-hint">
@@ -258,7 +267,15 @@
               </svg>
             </div>
 
-            <h2 class="graduate-name" id="inv-name">Quỳnh Như</h2>
+            <h2 class="graduate-name" id="inv-name">Ngọc Mỹ</h2>
+
+            <p
+              class="invitation-guest-line"
+              id="inv-guest-line"
+              style="display: none"
+            >
+              Trân trọng kính mời <strong id="inv-guest-name"></strong>
+            </p>
 
             <p class="invitation-message" id="inv-message">
               Your presence would make this<br />moment even more special
@@ -567,7 +584,7 @@
       </section>
     </main>
 
-    <script src="./config.js?v=14"></script>
-    <script src="./app.js?v=14"></script>
+    <script src="./config.js?v=15"></script>
+    <script src="./app.js?v=15"></script>
   </body>
 </html>
