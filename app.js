@@ -28,10 +28,26 @@
   /* =========================================================
      1. POPULATE CONTENT FROM config.js
      ========================================================= */
-  function setText(id, text) {
+  // Tránh tình trạng rớt 1 chữ duy nhất xuống cuối dòng (orphan word)
+  function preventOrphan(text) {
+    if (typeof text !== "string") return text;
+    // Loại bỏ khoảng trắng thừa trước dấu chấm than/hỏi
+    const cleaned = text.trim().replace(/\s+([!?.:,;])/g, "$1");
+    const words = cleaned.split(/\s+/);
+    if (words.length < 4) return cleaned;
+
+    // Gắn 2 từ cuối (hoặc 3 từ cuối nếu từ cuối ngắn <= 6 ký tự) bằng non-breaking space
+    const lastWord = words[words.length - 1];
+    const joinCount = lastWord.length <= 6 && words.length >= 5 ? 3 : 2;
+    const head = words.slice(0, words.length - joinCount).join(" ");
+    const tail = words.slice(words.length - joinCount).join("\u00A0");
+    return `${head} ${tail}`;
+  }
+
+  function setText(id, text, keepTogether) {
     const el = document.getElementById(id);
     if (el && typeof text === "string") {
-      el.textContent = text;
+      el.textContent = keepTogether ? preventOrphan(text) : text;
     }
   }
 
@@ -62,12 +78,12 @@
         bodyEl.innerHTML = "";
         cfg.letter.paragraphs.forEach((text) => {
           const p = document.createElement("p");
-          p.textContent = text;
+          p.textContent = preventOrphan(text);
           bodyEl.appendChild(p);
         });
       }
 
-      setText("letter-closing", cfg.letter.closing);
+      setText("letter-closing", cfg.letter.closing, true);
       renderHearts("letter-hearts", cfg.letter.heartsCount);
     }
 
@@ -79,7 +95,7 @@
       if (msgEl && Array.isArray(cfg.invitation.messageLines)) {
         msgEl.innerHTML = "";
         cfg.invitation.messageLines.forEach((line, idx) => {
-          msgEl.appendChild(document.createTextNode(line));
+          msgEl.appendChild(document.createTextNode(preventOrphan(line)));
           if (idx < cfg.invitation.messageLines.length - 1) {
             msgEl.appendChild(document.createElement("br"));
           }
@@ -94,7 +110,7 @@
         setText("inv-year", cfg.invitation.date.year);
       }
 
-      setText("inv-venue", cfg.invitation.venue);
+      setText("inv-venue", cfg.invitation.venue, true);
       renderHearts("inv-hearts", cfg.invitation.heartsCount);
 
       if (cfg.invitation.graduateName) {
@@ -114,7 +130,15 @@
         badge.href = cfg.directions.mapDirectUrl;
       }
       if (venueLink) {
-        venueLink.textContent = cfg.directions.venueLabel || "";
+        const rawVenue = cfg.directions.venueLabel || "";
+        venueLink.innerHTML = "";
+        const lines = rawVenue.split("\n");
+        lines.forEach((line, idx) => {
+          venueLink.appendChild(document.createTextNode(line.trim()));
+          if (idx < lines.length - 1) {
+            venueLink.appendChild(document.createElement("br"));
+          }
+        });
         if (cfg.directions.mapDirectUrl) {
           venueLink.href = cfg.directions.mapDirectUrl;
         }
@@ -142,7 +166,7 @@
       setText("rsvp-decline-label", cfg.rsvp.declineOption?.label);
       setText("rsvp-message-label", cfg.rsvp.messageLabel);
       setText("rsvp-submit-btn", cfg.rsvp.submitText);
-      setText("rsvp-footer-note", cfg.rsvp.footerNote);
+      setText("rsvp-footer-note", cfg.rsvp.footerNote, true);
       setText("rsvp-success-title", cfg.rsvp.successTitle);
       setText("rsvp-notes-btn-text", cfg.rsvp.viewNotesButtonText);
 
@@ -158,7 +182,7 @@
 
     if (cfg.notes) {
       setText("notes-title", cfg.notes.title);
-      setText("notes-subtitle", cfg.notes.subtitle);
+      setText("notes-subtitle", cfg.notes.subtitle, true);
 
       const listEl = document.getElementById("notes-list");
       if (listEl && Array.isArray(cfg.notes.items)) {
@@ -166,12 +190,12 @@
         cfg.notes.items.forEach((text) => {
           const li = document.createElement("li");
           li.className = "notes-item";
-          li.textContent = text;
+          li.textContent = preventOrphan(text);
           listEl.appendChild(li);
         });
       }
 
-      setText("notes-closing", cfg.notes.closing);
+      setText("notes-closing", cfg.notes.closing, true);
       renderHearts("notes-hearts", cfg.notes.heartsCount);
     }
 
@@ -652,7 +676,7 @@
                 "Rất mong được đón tiếp bạn trong buổi lễ tốt nghiệp!"
               : currentCfg.rsvp?.successDeclineMessage ||
                 "Cảm ơn lời chúc tốt đẹp của bạn!";
-          successText.textContent = `${name} — ${msgBody}`;
+          successText.textContent = preventOrphan(`${name} — ${msgBody}`);
         }
         if (notesBtn) {
           notesBtn.style.display = attendance === "accept" ? "inline-flex" : "none";

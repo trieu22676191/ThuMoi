@@ -397,7 +397,7 @@ body {
 }
 
 .letter-card-content {
-  padding: 64px 58px 62px;
+  padding: 66px 72px 66px;
 }
 
 .letter-greeting {
@@ -438,11 +438,13 @@ body {
 
 .letter-body {
   width: 100%;
-  text-align: left;
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(0.98rem, 3.7vw, 1.14rem);
+  font-size: clamp(0.95rem, 3.55vw, 1.08rem);
   font-weight: 600;
-  line-height: 1.58;
+  line-height: 1.62;
   color: var(--burgundy-dark);
   margin-bottom: 16px;
 }
@@ -453,8 +455,10 @@ body {
 
 .letter-closing {
   font-family: "Patrick Hand", cursive;
-  font-size: clamp(0.98rem, 3.7vw, 1.14rem);
-  line-height: 1.42;
+  font-size: clamp(0.96rem, 3.6vw, 1.12rem);
+  line-height: 1.44;
+  text-align: center;
+  text-wrap: balance;
   color: var(--burgundy);
   margin-bottom: 14px;
 }
@@ -493,7 +497,7 @@ body {
 }
 
 .invitation-card-content {
-  padding: 58px 56px 94px;
+  padding: 60px 66px 94px;
 }
 
 .card-script-header {
@@ -547,6 +551,8 @@ body {
   font-style: italic;
   font-weight: 600;
   color: var(--burgundy-soft);
+  text-align: center;
+  text-wrap: balance;
   margin-bottom: 8px;
   letter-spacing: 0.02em;
 }
@@ -561,6 +567,8 @@ body {
   font-family: "Patrick Hand", cursive;
   font-size: clamp(0.98rem, 3.8vw, 1.18rem);
   line-height: 1.44;
+  text-align: center;
+  text-wrap: balance;
   color: var(--burgundy);
   margin-bottom: 20px;
   letter-spacing: 0.01em;
@@ -698,6 +706,8 @@ body {
   font-family: "Patrick Hand", cursive;
   font-size: clamp(0.96rem, 3.7vw, 1.16rem);
   color: var(--burgundy-dark);
+  text-align: center;
+  text-wrap: balance;
   line-height: 1.35;
   margin-bottom: 14px;
 }
@@ -743,7 +753,7 @@ body {
 }
 
 .directions-card-content {
-  padding: 62px 58px 66px;
+  padding: 64px 68px 68px;
 }
 
 .directions-heading {
@@ -802,8 +812,10 @@ body {
 .venue-link {
   display: inline-block;
   font-family: "Patrick Hand", cursive;
-  font-size: clamp(1.05rem, 4.1vw, 1.3rem);
+  font-size: clamp(0.88rem, 3.6vw, 1.08rem);
+  line-height: 1.4;
   color: var(--burgundy-dark);
+  text-align: center;
   text-decoration: underline;
   text-underline-offset: 4px;
   text-decoration-thickness: 1.5px;
@@ -1099,9 +1111,10 @@ body {
 .rsvp-footer-note {
   margin-top: 12px;
   text-align: center;
+  text-wrap: balance;
   font-family: "Montserrat", sans-serif;
   font-size: 0.72rem;
-  line-height: 1.45;
+  line-height: 1.48;
   color: #7d818a;
 }
 
@@ -1159,7 +1172,9 @@ body {
 .rsvp-success p {
   font-family: "Cormorant Garamond", serif;
   font-size: 1.04rem;
-  line-height: 1.45;
+  line-height: 1.48;
+  text-align: center;
+  text-wrap: balance;
   color: #424651;
   margin-bottom: 18px;
 }
@@ -1227,7 +1242,7 @@ body {
 }
 
 .notes-card-content {
-  padding: 58px 56px 60px;
+  padding: 64px 72px 64px;
 }
 
 .notes-title {
@@ -1243,6 +1258,8 @@ body {
   font-family: "Patrick Hand", cursive;
   font-size: clamp(0.94rem, 3.6vw, 1.1rem);
   color: var(--burgundy-soft);
+  text-align: center;
+  text-wrap: balance;
   line-height: 1.32;
   margin-bottom: 10px;
 }
@@ -1250,7 +1267,8 @@ body {
 .notes-list {
   list-style: none;
   width: 100%;
-  text-align: left;
+  text-align: justify;
+  text-justify: inter-word;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1259,11 +1277,14 @@ body {
 
 .notes-item {
   position: relative;
-  padding-left: 18px;
+  padding-left: 16px;
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(0.94rem, 3.5vw, 1.07rem);
+  font-size: clamp(0.91rem, 3.4vw, 1.03rem);
   font-weight: 600;
-  line-height: 1.48;
+  line-height: 1.54;
   color: var(--burgundy-dark);
 }
 
@@ -1280,7 +1301,9 @@ body {
 .notes-closing {
   font-family: "Patrick Hand", cursive;
   font-size: clamp(0.96rem, 3.6vw, 1.12rem);
-  line-height: 1.42;
+  line-height: 1.44;
+  text-align: center;
+  text-wrap: balance;
   color: var(--burgundy);
   margin-bottom: 12px;
 }
@@ -1488,15 +1511,15 @@ body {
 @media (max-width: 440px) {
   .letter-card-content,
   .notes-card-content {
-    padding: 60px 48px 62px;
+    padding: 60px 60px 62px;
   }
 
   .invitation-card-content {
-    padding: 58px 50px 84px;
+    padding: 58px 56px 84px;
   }
 
   .directions-card-content {
-    padding: 60px 50px 66px;
+    padding: 60px 58px 66px;
   }
 
   .date-middle-row {

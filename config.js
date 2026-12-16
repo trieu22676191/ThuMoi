@@ -27,7 +27,7 @@ window.INVITATION_CONFIG = {
       "Sắp tới đây, mình sẽ vinh dự được làm lễ nhận bằng tốt nghiệp tại Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh. Vì bạn là một người bạn tuyệt vời đã luôn đồng hành cùng mình, Ngọc Mỹ rất mong bạn có thể sắp xếp thời gian đến tham dự buổi lễ quan trọng này.",
       "Mình trân trọng kính mời bạn đến chung vui và chụp với mình vài kiểu ảnh kỷ niệm nhé.",
     ],
-    closing: "Thông tin chi tiết buổi lễ bạn xem phía dưới nhá !",
+    closing: "Thông tin chi tiết buổi lễ bạn xem phía dưới nhá!",
     heartsCount: 8,
   },
 
@@ -52,10 +52,10 @@ window.INVITATION_CONFIG = {
     heartsCount: 8,
   },
 
-  // Trang 3: Bản đồ chỉ đường
+  // Trang 4: Bản đồ chỉ đường
   directions: {
     title: "Chỉ đường",
-    venueLabel: "Trường Đại học Giao thông vận tải TP.HCM",
+    venueLabel: "Trường Đại học Giao thông vận tải\nThành phố Hồ Chí Minh",
     mapEmbedUrl:
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125385.39988965375!2d106.53649417883497!3d10.865248009267857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175293dceb22197%3A0x755bb0f39a48d4a6!2zVHLGsOG7nW5nIMSQ4bqhaSBI4buNYyBHaWFvIFRow7RuZyBW4bqtbiBU4bqjaSBUUC5IQ00!5e0!3m2!1svi!2s!4v1797390806828!5m2!1svi!2s",
     mapDirectUrl:
