@@ -1309,6 +1309,136 @@ body {
 }
 
 /* =========================================================
+   SECTION 7: ANONYMOUS WISHES WALL (Lời chúc từ bạn bè)
+   ========================================================= */
+
+.section-wishes {
+  padding-top: 28px;
+  padding-bottom: 48px;
+}
+
+.wishes-card-content {
+  padding: 64px 70px 64px;
+}
+
+.wishes-title {
+  font-family: "Ms Madi", "Great Vibes", cursive;
+  font-size: clamp(1.95rem, 7.4vw, 2.55rem);
+  font-weight: 400;
+  color: var(--burgundy-dark);
+  line-height: 1.14;
+  margin-bottom: 3px;
+}
+
+.wishes-subtitle {
+  font-family: "Patrick Hand", cursive;
+  font-size: clamp(0.92rem, 3.5vw, 1.08rem);
+  color: var(--burgundy-soft);
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.32;
+  margin-bottom: 10px;
+}
+
+.wishes-list {
+  width: 100%;
+  max-height: 310px;
+  overflow-y: auto;
+  padding-right: 4px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(104, 33, 27, 0.32) transparent;
+}
+
+.wishes-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.wishes-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.wishes-list::-webkit-scrollbar-thumb {
+  background: rgba(104, 33, 27, 0.28);
+  border-radius: 999px;
+}
+
+.wish-bubble {
+  position: relative;
+  width: 100%;
+  padding: 11px 14px 11px 22px;
+  border-radius: 10px;
+  border: 1px solid rgba(104, 33, 27, 0.16);
+  background: rgba(104, 33, 27, 0.04);
+  text-align: justify;
+  text-justify: inter-word;
+  text-wrap: pretty;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(0.94rem, 3.5vw, 1.06rem);
+  font-weight: 600;
+  line-height: 1.54;
+  color: var(--burgundy-dark);
+  white-space: pre-line;
+}
+
+.wish-bubble::before {
+  content: "“";
+  position: absolute;
+  left: 7px;
+  top: 4px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  line-height: 1;
+  color: rgba(104, 33, 27, 0.42);
+}
+
+.wishes-status {
+  width: 100%;
+  padding: 20px 10px;
+  text-align: center;
+  text-wrap: balance;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.02rem;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--burgundy-soft);
+}
+
+.wishes-write-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 16px;
+  margin-bottom: 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(104, 33, 27, 0.32);
+  background: rgba(104, 33, 27, 0.06);
+  color: var(--burgundy-dark);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.wishes-write-btn:hover {
+  background: rgba(104, 33, 27, 0.13);
+  border-color: rgba(104, 33, 27, 0.55);
+  transform: translateY(-1px);
+}
+
+.wishes-up-chevron {
+  width: 14px;
+  height: 14px;
+}
+
+/* =========================================================
    FLOATING VIOLIN MUSIC PLAYER BUTTON
    ========================================================= */
 
@@ -1510,7 +1640,8 @@ body {
 
 @media (max-width: 440px) {
   .letter-card-content,
-  .notes-card-content {
+  .notes-card-content,
+  .wishes-card-content {
     padding: 60px 60px 62px;
   }
 

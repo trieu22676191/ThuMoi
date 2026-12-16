@@ -109,4 +109,17 @@ window.INVITATION_CONFIG = {
     closing: "Rất mong được đón tiếp bạn trong ngày đặc biệt này. Trân trọng!",
     heartsCount: 8,
   },
+
+  // Trang 7: Lời chúc từ bạn bè (ẩn danh, tự động đọc cột Lời nhắn từ Google Sheets)
+  wishes: {
+    title: "Lời chúc từ bạn bè",
+    subtitle: "những yêu thương gửi đến ngày tốt nghiệp",
+    loadingText: "Đang tải lời chúc...",
+    emptyText:
+      "Chưa có lời chúc nào được hiển thị. Hãy là người đầu tiên gửi lời chúc đến Ngọc Mỹ nhé!",
+    writeButtonText: "Gửi lời chúc của bạn",
+    // Tùy chọn: bạn có thể thêm sẵn lời chúc mẫu ở đây nếu muốn luôn hiển thị kèm
+    staticItems: [],
+    heartsCount: 8,
+  },
 };

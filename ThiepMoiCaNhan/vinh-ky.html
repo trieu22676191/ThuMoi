@@ -20,7 +20,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="../styles.css?v=23" />
+    <link rel="stylesheet" href="../styles.css?v=24" />
   </head>
   <body>
     <div class="ambient-backdrop" aria-hidden="true"></div>
@@ -75,6 +75,12 @@
           class="section-nav-dot"
           data-target="section-notes"
           aria-label="Một số lưu ý nhỏ"
+        ></button>
+        <button
+          type="button"
+          class="section-nav-dot"
+          data-target="section-wishes"
+          aria-label="Lời chúc từ bạn bè"
         ></button>
       </nav>
 
@@ -612,10 +618,72 @@
           </div>
         </article>
       </section>
+
+      <!-- =====================================================
+           SECTION 7: ANONYMOUS WISHES WALL (Lời chúc từ bạn bè)
+           ===================================================== -->
+      <section class="invite-section section-wishes" id="section-wishes">
+        <article class="lace-card-wrapper reveal" data-lace-card>
+          <svg
+            class="lace-frame-svg"
+            aria-hidden="true"
+            focusable="false"
+          ></svg>
+
+          <div class="lace-card-content wishes-card-content">
+            <h2 class="wishes-title" id="wishes-title">Lời chúc từ bạn bè</h2>
+            <p class="wishes-subtitle" id="wishes-subtitle">
+              những yêu thương gửi đến ngày tốt nghiệp
+            </p>
+
+            <div class="letter-divider" aria-hidden="true">
+              <span></span>
+              <i>♥</i>
+              <span></span>
+            </div>
+
+            <div
+              class="wishes-list"
+              id="wishes-list"
+              aria-live="polite"
+            >
+              <p class="wishes-status" id="wishes-status">
+                Đang tải lời chúc...
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="wishes-write-btn"
+              id="wishes-write-btn"
+            >
+              <span id="wishes-write-btn-text">Gửi lời chúc của bạn</span>
+              <svg
+                class="wishes-up-chevron"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="18 15 12 9 6 15"></polyline>
+              </svg>
+            </button>
+
+            <div
+              class="hearts-row"
+              id="wishes-hearts"
+              aria-hidden="true"
+            ></div>
+          </div>
+        </article>
+      </section>
     </main>
 
-    <script src="../config.js?v=23"></script>
+    <script src="../config.js?v=24"></script>
     <script>window.GUEST_INVITE = {"name": "Vĩnh Kỳ", "assetBase": "../"};</script>
-    <script src="../app.js?v=23"></script>
+    <script src="../app.js?v=24"></script>
   </body>
 </html>

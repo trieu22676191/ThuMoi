@@ -199,6 +199,13 @@
       renderHearts("notes-hearts", cfg.notes.heartsCount);
     }
 
+    if (cfg.wishes) {
+      setText("wishes-title", cfg.wishes.title);
+      setText("wishes-subtitle", cfg.wishes.subtitle, true);
+      setText("wishes-write-btn-text", cfg.wishes.writeButtonText);
+      renderHearts("wishes-hearts", cfg.wishes.heartsCount);
+    }
+
     // Personalize invitation when opened for a specific guest
     const guestName = resolveGuestName();
     if (guestName) {
@@ -687,6 +694,9 @@
           typeof window.launchCelebrationConfetti === "function"
         ) {
           window.launchCelebrationConfetti("celebrate");
+        }
+        if (message && typeof window.prependFriendWish === "function") {
+          window.prependFriendWish(message);
         }
       } catch (err) {
         console.error("RSVP submit error:", err);
@@ -1199,7 +1209,9 @@
 
       function applyPointTilt(clientX, clientY, targetNode, useMobileStrength) {
         if (
-          (targetNode && targetNode.closest(".map-frame-box")) ||
+          (targetNode &&
+            (targetNode.closest(".map-frame-box") ||
+              targetNode.closest(".wishes-list"))) ||
           el.contains(document.activeElement)
         ) {
           item.tarX = 0;
@@ -1466,6 +1478,101 @@
   }
 
   /* =========================================================
+     10. ANONYMOUS FRIEND WISHES WALL (READ FROM GOOGLE SHEETS)
+     ========================================================= */
+  function setupWishesWall() {
+    const listEl = document.getElementById("wishes-list");
+    const writeBtn = document.getElementById("wishes-write-btn");
+    const rsvpSection = document.getElementById("section-rsvp");
+    if (!listEl) return;
+
+    if (writeBtn && rsvpSection) {
+      writeBtn.addEventListener("click", () => {
+        rsvpSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        const msgInput = document.getElementById("guest-message");
+        if (msgInput) {
+          setTimeout(() => msgInput.focus({ preventScroll: true }), 650);
+        }
+      });
+    }
+
+    const wishesCfg = cfg.wishes || {};
+    const staticItems = Array.isArray(wishesCfg.staticItems)
+      ? wishesCfg.staticItems.map((s) => String(s || "").trim()).filter(Boolean)
+      : [];
+
+    let currentWishes = [...staticItems];
+
+    function renderWishes(items) {
+      listEl.innerHTML = "";
+      if (!items.length) {
+        const empty = document.createElement("p");
+        empty.className = "wishes-status";
+        empty.textContent = preventOrphan(
+          wishesCfg.emptyText ||
+            "Chưa có lời chúc nào được hiển thị. Hãy là người đầu tiên gửi lời chúc đến Ngọc Mỹ nhé!"
+        );
+        listEl.appendChild(empty);
+        renderAllLaceFrames();
+        return;
+      }
+
+      items.forEach((text) => {
+        const div = document.createElement("div");
+        div.className = "wish-bubble";
+        div.textContent = preventOrphan(text);
+        listEl.appendChild(div);
+      });
+      renderAllLaceFrames();
+    }
+
+    window.prependFriendWish = function (text) {
+      const cleaned = String(text || "").trim();
+      if (!cleaned) return;
+      currentWishes = [cleaned, ...currentWishes.filter((w) => w !== cleaned)];
+      renderWishes(currentWishes);
+    };
+
+    const endpoint = (cfg.rsvp?.endpointUrl || "").trim();
+    if (!endpoint || !endpoint.includes("script.google.com")) {
+      renderWishes(currentWishes);
+      return;
+    }
+
+    // Hiển thị trạng thái đang tải
+    listEl.innerHTML = "";
+    const loading = document.createElement("p");
+    loading.className = "wishes-status";
+    loading.textContent = wishesCfg.loadingText || "Đang tải lời chúc...";
+    listEl.appendChild(loading);
+
+    fetch(endpoint, {
+      method: "GET",
+      mode: "cors",
+      credentials: "omit",
+      redirect: "follow",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.wishes)) {
+          const remoteWishes = data.wishes
+            .map((w) => String(w || "").trim())
+            .filter(Boolean);
+          // Kết hợp lời chúc mới nhất từ Google Sheets + lời chúc mẫu (nếu có), lọc trùng
+          const merged = [...remoteWishes];
+          staticItems.forEach((s) => {
+            if (!merged.includes(s)) merged.push(s);
+          });
+          currentWishes = merged;
+        }
+        renderWishes(currentWishes);
+      })
+      .catch(() => {
+        renderWishes(currentWishes);
+      });
+  }
+
+  /* =========================================================
      INIT
      ========================================================= */
   function init() {
@@ -1477,6 +1584,7 @@
     setupMusicPlayer();
     setup3DTilt();
     setupCountdown();
+    setupWishesWall();
 
     // Render lace frames after layout & fonts settle
     renderAllLaceFrames();

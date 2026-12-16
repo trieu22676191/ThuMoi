@@ -45,9 +45,34 @@ function getOrCreateSheet_() {
 }
 
 function doGet() {
-  return ContentService.createTextOutput(
-    JSON.stringify({ ok: true, message: "RSVP Google Sheets endpoint is active." })
-  ).setMimeType(ContentService.MimeType.JSON);
+  try {
+    const sheet = getOrCreateSheet_();
+    const lastRow = sheet.getLastRow();
+    const wishes = [];
+
+    if (lastRow > 1) {
+      // Chỉ đọc cột 4 (Lời nhắn), không trả về họ tên hay thông tin cá nhân
+      const values = sheet.getRange(2, 4, lastRow - 1, 1).getValues();
+      for (let i = values.length - 1; i >= 0; i--) {
+        const msg = String(values[i][0] || "").trim();
+        if (msg) {
+          wishes.push(msg);
+        }
+      }
+    }
+
+    return ContentService.createTextOutput(
+      JSON.stringify({
+        ok: true,
+        message: "RSVP Google Sheets endpoint is active.",
+        wishes: wishes,
+      })
+    ).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(
+      JSON.stringify({ ok: false, error: String(err), wishes: [] })
+    ).setMimeType(ContentService.MimeType.JSON);
+  }
 }
 
 function doPost(e) {
