@@ -1134,7 +1134,7 @@
   }
 
   /* =========================================================
-     8. 3D PARALLAX TILT & PEARLESCENT SHEEN (MOUSE + GYRO)
+     8. 3D PARALLAX TILT & PEARLESCENT SHEEN (MOUSE + PHONE GYRO + TOUCH)
      ========================================================= */
   function setup3DTilt() {
     if (
@@ -1145,10 +1145,10 @@
     }
 
     const targets = [];
+    let gyroHasData = false;
 
-    function registerCard(el, maxTilt, isEnvelope) {
+    function registerCard(el, maxTilt, mobileMaxTilt, isEnvelope) {
       if (!el) return;
-      // Thêm lớp ánh kim lướt nhẹ trên bề mặt thiệp
       if (!el.querySelector(":scope > .tilt-glare")) {
         const glare = document.createElement("div");
         glare.className = "tilt-glare";
@@ -1159,6 +1159,7 @@
       const item = {
         el,
         maxTilt,
+        mobileMaxTilt,
         isEnvelope: Boolean(isEnvelope),
         curX: 0,
         curY: 0,
@@ -1172,12 +1173,9 @@
 
       const hoverTarget = isEnvelope ? el.closest(".envelope-stage") || el : el;
 
-      hoverTarget.addEventListener("pointermove", (e) => {
-        if (e.pointerType !== "mouse") return;
-
-        // Tạm phẳng khi đang kéo bản đồ hoặc nhập liệu trong form
+      function applyPointTilt(clientX, clientY, targetNode, useMobileStrength) {
         if (
-          e.target.closest(".map-frame-box") ||
+          (targetNode && targetNode.closest(".map-frame-box")) ||
           el.contains(document.activeElement)
         ) {
           item.tarX = 0;
@@ -1191,41 +1189,62 @@
         const rect = el.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
 
-        const px = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-        const py = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+        const px = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+        const py = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+        const strength = useMobileStrength ? item.mobileMaxTilt : item.maxTilt;
 
-        // Xoay nhẹ mượt theo góc chuột
-        item.tarY = (px - 0.5) * 2 * item.maxTilt;
-        item.tarX = (0.5 - py) * 2 * item.maxTilt;
+        item.tarY = (px - 0.5) * 2 * strength;
+        item.tarX = (0.5 - py) * 2 * strength;
         item.glareX = px * 100;
         item.glareY = py * 100;
         item.active = true;
         el.classList.add("is-tilting");
         scheduleTick();
-      });
+      }
 
-      hoverTarget.addEventListener("pointerleave", () => {
+      function resetTilt() {
         item.tarX = 0;
         item.tarY = 0;
         item.active = false;
         el.classList.remove("is-tilting");
         scheduleTick();
+      }
+
+      // Desktop mouse tilt
+      hoverTarget.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        applyPointTilt(e.clientX, e.clientY, e.target, false);
       });
 
-      el.addEventListener("focusin", () => {
-        item.tarX = 0;
-        item.tarY = 0;
-        item.active = false;
-        el.classList.remove("is-tilting");
-        scheduleTick();
-      });
+      hoverTarget.addEventListener("pointerleave", resetTilt);
+
+      // Touch-drag fallback tilt (hoạt động mượt ngay cả khi không có cảm biến nghiêng)
+      hoverTarget.addEventListener(
+        "touchmove",
+        (e) => {
+          if (gyroHasData || !e.touches || !e.touches.length) return;
+          const t = e.touches[0];
+          applyPointTilt(t.clientX, t.clientY, e.target, true);
+        },
+        { passive: true }
+      );
+
+      hoverTarget.addEventListener(
+        "touchend",
+        () => {
+          if (!gyroHasData) resetTilt();
+        },
+        { passive: true }
+      );
+
+      el.addEventListener("focusin", resetTilt);
     }
 
-    registerCard(document.querySelector(".envelope-visual"), 9.5, true);
+    registerCard(document.querySelector(".envelope-visual"), 9.5, 14, true);
     document
       .querySelectorAll("[data-lace-card]")
-      .forEach((card) => registerCard(card, 7.5, false));
-    registerCard(document.querySelector(".rsvp-card"), 4.5, false);
+      .forEach((card) => registerCard(card, 7.5, 11.5, false));
+    registerCard(document.querySelector(".rsvp-card"), 4.5, 6.5, false);
 
     if (!targets.length) return;
 
@@ -1236,8 +1255,8 @@
       for (const item of targets) {
         const dx = item.tarX - item.curX;
         const dy = item.tarY - item.curY;
-        item.curX += dx * 0.12;
-        item.curY += dy * 0.12;
+        item.curX += dx * 0.14;
+        item.curY += dy * 0.14;
 
         if (Math.abs(dx) > 0.03 || Math.abs(dy) > 0.03) {
           needsMore = true;
@@ -1274,8 +1293,11 @@
       }
     }
 
-    // Hỗ trợ nghiêng điện thoại (Gyroscope)
+    // Cảm biến nghiêng điện thoại (Gyroscope) có tự động căn chuẩn tư thế cầm máy
     let gyroBound = false;
+    let baseBeta = null;
+    let baseGamma = null;
+
     function bindGyro() {
       if (gyroBound) return;
       gyroBound = true;
@@ -1283,9 +1305,23 @@
         "deviceorientation",
         (ev) => {
           if (ev.beta == null || ev.gamma == null) return;
-          // Góc cầm điện thoại tự nhiên khoảng beta ~ 45deg, gamma ~ 0deg
-          const normY = Math.max(-1, Math.min(1, ev.gamma / 28));
-          const normX = Math.max(-1, Math.min(1, (ev.beta - 45) / 28));
+          gyroHasData = true;
+
+          // Tự ghi nhận góc cầm ban đầu và bám chậm theo tư thế người dùng
+          if (baseBeta === null || baseGamma === null) {
+            baseBeta = ev.beta;
+            baseGamma = ev.gamma;
+          } else {
+            baseBeta += (ev.beta - baseBeta) * 0.015;
+            baseGamma += (ev.gamma - baseGamma) * 0.015;
+          }
+
+          const deltaGamma = ev.gamma - baseGamma;
+          const deltaBeta = ev.beta - baseBeta;
+
+          // Nhạy và rõ rệt trong khoảng nghiêng ±20 độ quanh góc cầm tự nhiên
+          const normY = Math.max(-1, Math.min(1, deltaGamma / 20));
+          const normX = Math.max(-1, Math.min(1, deltaBeta / 20));
 
           const vh = window.innerHeight || 800;
           for (const item of targets) {
@@ -1294,10 +1330,10 @@
             const inView = rect.bottom > 0 && rect.top < vh;
             if (!inView) continue;
 
-            item.tarY = normY * item.maxTilt * 0.85;
-            item.tarX = -normX * item.maxTilt * 0.7;
-            item.glareX = 50 + normY * 38;
-            item.glareY = 50 + normX * 38;
+            item.tarY = normY * item.mobileMaxTilt;
+            item.tarX = -normX * item.mobileMaxTilt * 0.85;
+            item.glareX = 50 + normY * 44;
+            item.glareY = 50 + normX * 44;
             item.active = true;
             item.el.classList.add("is-tilting");
           }
@@ -1309,17 +1345,33 @@
 
     if (typeof window.DeviceOrientationEvent !== "undefined") {
       if (typeof window.DeviceOrientationEvent.requestPermission === "function") {
-        // iOS 13+: xin quyền nhẹ nhàng ở lần chạm đầu tiên (không cản mở thiệp)
+        // iOS 13+ Safari yêu cầu gọi requestPermission đồng bộ trong sự kiện click/touchend
+        let iosPermissionRequested = false;
         const requestIosGyro = () => {
+          if (iosPermissionRequested) return;
+          iosPermissionRequested = true;
           window.DeviceOrientationEvent.requestPermission()
             .then((state) => {
-              if (state === "granted") bindGyro();
+              if (state === "granted") {
+                bindGyro();
+              }
             })
-            .catch(() => {});
-          window.removeEventListener("pointerdown", requestIosGyro);
+            .catch(() => {
+              iosPermissionRequested = false;
+            });
+          window.removeEventListener("click", requestIosGyro, true);
+          window.removeEventListener("touchend", requestIosGyro, true);
         };
-        window.addEventListener("pointerdown", requestIosGyro, { passive: true });
+        window.addEventListener("click", requestIosGyro, {
+          capture: true,
+          passive: true,
+        });
+        window.addEventListener("touchend", requestIosGyro, {
+          capture: true,
+          passive: true,
+        });
       } else {
+        // Android & trình duyệt không cần xin quyền -> kích hoạt ngay
         bindGyro();
       }
     }
