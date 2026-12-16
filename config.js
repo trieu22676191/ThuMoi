@@ -58,7 +58,7 @@ window.INVITATION_CONFIG = {
       "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125385.39988965375!2d106.53649417883497!3d10.865248009267857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175293dceb22197%3A0x755bb0f39a48d4a6!2zVHLGsOG7nW5nIMSQ4bqhaSBI4buNYyBHaWFvIFRow7RuZyBW4bqtbiBU4bqjaSBUUC5IQ00!5e0!3m2!1svi!2s!4v1797390806828!5m2!1svi!2s",
     mapDirectUrl:
       "https://www.google.com/maps/search/?api=1&query=Tr%C6%B0%E1%BB%9Dng+%C4%90%E1%BA%A1i+H%E1%BB%8Dc+Giao+Th%C3%B4ng+V%E1%BA%ADn+T%E1%BA%A3i+TP.HCM",
-    contactLabel: "Liên hệ Ngọc Mỹ:",
+    contactLabel: "Liên hệ:",
     contactPhone: "032 888 4404",
     heartsCount: 8,
   },
