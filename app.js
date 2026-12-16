@@ -441,6 +441,9 @@
 
     function openEnvelope() {
       trigger.classList.add("is-opening");
+      if (typeof window.launchCelebrationConfetti === "function") {
+        window.launchCelebrationConfetti("envelope");
+      }
       setTimeout(() => {
         targetSection.scrollIntoView({ behavior: "smooth", block: "start" });
         setTimeout(() => {
@@ -655,6 +658,12 @@
           notesBtn.style.display = attendance === "accept" ? "inline-flex" : "none";
         }
         successBox.classList.add("is-visible");
+        if (
+          attendance === "accept" &&
+          typeof window.launchCelebrationConfetti === "function"
+        ) {
+          window.launchCelebrationConfetti("celebrate");
+        }
       } catch (err) {
         console.error("RSVP submit error:", err);
         showError(
@@ -678,7 +687,7 @@
   }
 
   /* =========================================================
-     6. SUBTLE TWINKLING STARDUST PARTICLES
+     6. STARDUST + FLOATING LUXURY BALLOONS + CONFETTI BURSTS
      ========================================================= */
   function setupSparkles() {
     const canvas = document.getElementById("sparkle-canvas");
@@ -686,10 +695,38 @@
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const reduceMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
+
     let width = 0;
     let height = 0;
-    const particles = [];
-    const COUNT = 38;
+    const stars = [];
+    const balloons = [];
+    const ambientConfetti = [];
+    const burstConfetti = [];
+
+    const STAR_COUNT = 30;
+    const BALLOON_COUNT = 7;
+    const AMBIENT_CONFETTI_COUNT = 18;
+
+    // Luxury champagne, pearl ivory, rose-gold & soft burgundy palette
+    const BALLOON_PALETTES = [
+      { hi: "rgba(255, 253, 246, 0.72)", mid: "rgba(235, 214, 174, 0.36)", lo: "rgba(180, 148, 98, 0.22)" },
+      { hi: "rgba(255, 252, 248, 0.76)", mid: "rgba(246, 238, 224, 0.34)", lo: "rgba(195, 184, 168, 0.2)" },
+      { hi: "rgba(255, 240, 236, 0.68)", mid: "rgba(218, 165, 158, 0.32)", lo: "rgba(145, 76, 70, 0.22)" },
+      { hi: "rgba(248, 251, 255, 0.68)", mid: "rgba(196, 210, 232, 0.3)", lo: "rgba(116, 134, 168, 0.18)" },
+    ];
+
+    const CONFETTI_COLORS = [
+      "#f5e1b8", // champagne gold
+      "#fff8eb", // pearl ivory
+      "#d9b678", // antique gold
+      "#e8c2b9", // rose blush
+      "#9d423a", // soft burgundy
+      "#cfd9eb", // silver mist
+    ];
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -701,24 +738,203 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function initParticles() {
-      particles.length = 0;
-      for (let i = 0; i < COUNT; i++) {
-        particles.push({
+    function pickEdgeX() {
+      // Ưu tiên mép trái/phải để bong bóng trang trí đẹp mà không che chữ giữa thiệp
+      const onLeft = Math.random() < 0.5;
+      if (onLeft) {
+        return width * (0.04 + Math.random() * 0.2);
+      }
+      return width * (0.76 + Math.random() * 0.2);
+    }
+
+    function createBalloon(randomY) {
+      const r = 13 + Math.random() * 12;
+      return {
+        baseX: pickEdgeX(),
+        y: randomY ? Math.random() * (height + 120) - 60 : height + r * 2.8 + Math.random() * 80,
+        r,
+        vy: -(0.24 + Math.random() * 0.28),
+        swayAmp: 6 + Math.random() * 10,
+        swayPhase: Math.random() * Math.PI * 2,
+        swaySpeed: 0.008 + Math.random() * 0.01,
+        stringPhase: Math.random() * Math.PI * 2,
+        palette: BALLOON_PALETTES[Math.floor(Math.random() * BALLOON_PALETTES.length)],
+      };
+    }
+
+    function createAmbientConfetti(randomY) {
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -12 - Math.random() * 40,
+        w: 4.5 + Math.random() * 4.5,
+        h: 2.6 + Math.random() * 2.8,
+        vx: (Math.random() - 0.5) * 0.38,
+        vy: 0.42 + Math.random() * 0.52,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.06,
+        tilt: Math.random() * Math.PI * 2,
+        vTilt: 0.04 + Math.random() * 0.06,
+        color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+        alpha: 0.52 + Math.random() * 0.34,
+      };
+    }
+
+    function initAll() {
+      stars.length = 0;
+      for (let i = 0; i < STAR_COUNT; i++) {
+        stars.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          r: Math.random() * 1.6 + 0.5,
+          r: Math.random() * 1.5 + 0.45,
           vx: (Math.random() - 0.5) * 0.14,
-          vy: -(Math.random() * 0.18 + 0.04),
+          vy: -(Math.random() * 0.16 + 0.04),
           phase: Math.random() * Math.PI * 2,
           speed: Math.random() * 0.025 + 0.012,
         });
       }
+
+      balloons.length = 0;
+      for (let i = 0; i < BALLOON_COUNT; i++) {
+        balloons.push(createBalloon(true));
+      }
+
+      ambientConfetti.length = 0;
+      for (let i = 0; i < AMBIENT_CONFETTI_COUNT; i++) {
+        ambientConfetti.push(createAmbientConfetti(true));
+      }
+    }
+
+    function launchCelebrationConfetti(mode) {
+      const isGrand = mode === "celebrate";
+      const total = isGrand ? 88 : 42;
+
+      for (let i = 0; i < total; i++) {
+        const fromLeft = i % 2 === 0;
+        const originX = isGrand
+          ? fromLeft
+            ? width * 0.08
+            : width * 0.92
+          : width * (0.2 + Math.random() * 0.6);
+        const originY = isGrand ? height * 0.72 : height * 0.36;
+
+        const angle = isGrand
+          ? fromLeft
+            ? -Math.PI * (0.28 + Math.random() * 0.24)
+            : -Math.PI * (0.48 + Math.random() * 0.24)
+          : -Math.PI * (0.15 + Math.random() * 0.7);
+        const speed = isGrand ? 5.2 + Math.random() * 5.8 : 2.2 + Math.random() * 3.8;
+
+        burstConfetti.push({
+          x: originX,
+          y: originY,
+          w: 5 + Math.random() * 5.5,
+          h: 3 + Math.random() * 3.2,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          gravity: 0.11 + Math.random() * 0.05,
+          drag: 0.985,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.18,
+          tilt: Math.random() * Math.PI * 2,
+          vTilt: 0.09 + Math.random() * 0.1,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          life: 1,
+          decay: 0.0055 + Math.random() * 0.004,
+        });
+      }
+    }
+
+    window.launchCelebrationConfetti = launchCelebrationConfetti;
+
+    function drawBalloon(b) {
+      const cx = b.baseX + Math.sin(b.swayPhase) * b.swayAmp;
+      const cy = b.y;
+      const rx = b.r * 0.86;
+      const ry = b.r * 1.06;
+
+      ctx.save();
+
+      // Delicate wavy ribbon string underneath
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + ry + 2);
+      const s1 = Math.sin(b.stringPhase) * 5;
+      const s2 = Math.cos(b.stringPhase * 0.8) * 6;
+      ctx.bezierCurveTo(
+        cx + s1,
+        cy + ry + b.r * 1.1,
+        cx - s2,
+        cy + ry + b.r * 2.1,
+        cx + s1 * 0.6,
+        cy + ry + b.r * 3.0
+      );
+      ctx.strokeStyle = "rgba(252, 245, 232, 0.22)";
+      ctx.lineWidth = 0.85;
+      ctx.stroke();
+
+      // Balloon body with soft 3D radial pearl gradient
+      const grad = ctx.createRadialGradient(
+        cx - rx * 0.34,
+        cy - ry * 0.34,
+        rx * 0.08,
+        cx,
+        cy,
+        ry * 1.1
+      );
+      grad.addColorStop(0, b.palette.hi);
+      grad.addColorStop(0.55, b.palette.mid);
+      grad.addColorStop(1, b.palette.lo);
+
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 250, 242, 0.28)";
+      ctx.lineWidth = 0.7;
+      ctx.stroke();
+
+      // Tiny glossy specular highlight on upper-left of balloon
+      ctx.beginPath();
+      ctx.ellipse(
+        cx - rx * 0.34,
+        cy - ry * 0.32,
+        rx * 0.16,
+        ry * 0.28,
+        -0.45,
+        0,
+        Math.PI * 2
+      );
+      ctx.fillStyle = "rgba(255, 255, 255, 0.42)";
+      ctx.fill();
+
+      // Small knot at bottom
+      ctx.beginPath();
+      ctx.moveTo(cx - 2.4, cy + ry + 2.4);
+      ctx.lineTo(cx + 2.4, cy + ry + 2.4);
+      ctx.lineTo(cx, cy + ry - 0.6);
+      ctx.closePath();
+      ctx.fillStyle = b.palette.mid;
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawConfettiPiece(c, alpha) {
+      ctx.save();
+      ctx.translate(c.x, c.y);
+      ctx.rotate(c.rot);
+      const scaleY = Math.cos(c.tilt);
+      ctx.scale(1, Math.abs(scaleY) < 0.18 ? 0.18 : scaleY);
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+      ctx.fillStyle = c.color;
+      ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+      ctx.restore();
     }
 
     function tick() {
       ctx.clearRect(0, 0, width, height);
-      for (const p of particles) {
+
+      // 1. Twinkling stardust
+      for (const p of stars) {
         p.x += p.vx;
         p.y += p.vy;
         p.phase += p.speed;
@@ -730,22 +946,68 @@
         if (p.x < -6) p.x = width + 6;
         if (p.x > width + 6) p.x = -6;
 
-        const alpha = 0.18 + ((Math.sin(p.phase) + 1) / 2) * 0.65;
+        const alpha = 0.18 + ((Math.sin(p.phase) + 1) / 2) * 0.62;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(255, 251, 242, ${alpha.toFixed(2)})`;
         ctx.fill();
       }
+
+      // 2. Floating pearl & champagne balloons
+      for (let i = 0; i < balloons.length; i++) {
+        const b = balloons[i];
+        b.y += b.vy;
+        b.swayPhase += b.swaySpeed;
+        b.stringPhase += 0.032;
+
+        if (b.y < -b.r * 4.2) {
+          balloons[i] = createBalloon(false);
+        }
+        drawBalloon(b);
+      }
+
+      // 3. Gentle falling metallic confetti
+      for (let i = 0; i < ambientConfetti.length; i++) {
+        const c = ambientConfetti[i];
+        c.x += c.vx + Math.sin(c.tilt) * 0.28;
+        c.y += c.vy;
+        c.rot += c.vRot;
+        c.tilt += c.vTilt;
+
+        if (c.y > height + 16) {
+          ambientConfetti[i] = createAmbientConfetti(false);
+        }
+        drawConfettiPiece(c, c.alpha);
+      }
+
+      // 4. Celebratory confetti bursts (envelope open & RSVP accept)
+      for (let i = burstConfetti.length - 1; i >= 0; i--) {
+        const c = burstConfetti[i];
+        c.vx *= c.drag;
+        c.vy = c.vy * c.drag + c.gravity;
+        c.x += c.vx + Math.sin(c.tilt) * 0.4;
+        c.y += c.vy;
+        c.rot += c.vRot;
+        c.tilt += c.vTilt;
+        c.life -= c.decay;
+
+        if (c.life <= 0 || c.y > height + 30) {
+          burstConfetti.splice(i, 1);
+          continue;
+        }
+        drawConfettiPiece(c, c.life);
+      }
+
       requestAnimationFrame(tick);
     }
 
     resize();
-    initParticles();
+    initAll();
     tick();
 
     window.addEventListener("resize", () => {
       resize();
-      initParticles();
+      initAll();
     });
   }
 
@@ -872,6 +1134,262 @@
   }
 
   /* =========================================================
+     8. 3D PARALLAX TILT & PEARLESCENT SHEEN (MOUSE + GYRO)
+     ========================================================= */
+  function setup3DTilt() {
+    if (
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const targets = [];
+
+    function registerCard(el, maxTilt, isEnvelope) {
+      if (!el) return;
+      // Thêm lớp ánh kim lướt nhẹ trên bề mặt thiệp
+      if (!el.querySelector(":scope > .tilt-glare")) {
+        const glare = document.createElement("div");
+        glare.className = "tilt-glare";
+        glare.setAttribute("aria-hidden", "true");
+        el.appendChild(glare);
+      }
+
+      const item = {
+        el,
+        maxTilt,
+        isEnvelope: Boolean(isEnvelope),
+        curX: 0,
+        curY: 0,
+        tarX: 0,
+        tarY: 0,
+        glareX: 50,
+        glareY: 50,
+        active: false,
+      };
+      targets.push(item);
+
+      const hoverTarget = isEnvelope ? el.closest(".envelope-stage") || el : el;
+
+      hoverTarget.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+
+        // Tạm phẳng khi đang kéo bản đồ hoặc nhập liệu trong form
+        if (
+          e.target.closest(".map-frame-box") ||
+          el.contains(document.activeElement)
+        ) {
+          item.tarX = 0;
+          item.tarY = 0;
+          item.active = false;
+          el.classList.remove("is-tilting");
+          scheduleTick();
+          return;
+        }
+
+        const rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const px = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        const py = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+
+        // Xoay nhẹ mượt theo góc chuột
+        item.tarY = (px - 0.5) * 2 * item.maxTilt;
+        item.tarX = (0.5 - py) * 2 * item.maxTilt;
+        item.glareX = px * 100;
+        item.glareY = py * 100;
+        item.active = true;
+        el.classList.add("is-tilting");
+        scheduleTick();
+      });
+
+      hoverTarget.addEventListener("pointerleave", () => {
+        item.tarX = 0;
+        item.tarY = 0;
+        item.active = false;
+        el.classList.remove("is-tilting");
+        scheduleTick();
+      });
+
+      el.addEventListener("focusin", () => {
+        item.tarX = 0;
+        item.tarY = 0;
+        item.active = false;
+        el.classList.remove("is-tilting");
+        scheduleTick();
+      });
+    }
+
+    registerCard(document.querySelector(".envelope-visual"), 9.5, true);
+    document
+      .querySelectorAll("[data-lace-card]")
+      .forEach((card) => registerCard(card, 7.5, false));
+    registerCard(document.querySelector(".rsvp-card"), 4.5, false);
+
+    if (!targets.length) return;
+
+    let rafId = null;
+
+    function tick() {
+      let needsMore = false;
+      for (const item of targets) {
+        const dx = item.tarX - item.curX;
+        const dy = item.tarY - item.curY;
+        item.curX += dx * 0.12;
+        item.curY += dy * 0.12;
+
+        if (Math.abs(dx) > 0.03 || Math.abs(dy) > 0.03) {
+          needsMore = true;
+        } else {
+          item.curX = item.tarX;
+          item.curY = item.tarY;
+        }
+
+        const isResting =
+          !item.active &&
+          Math.abs(item.curX) < 0.02 &&
+          Math.abs(item.curY) < 0.02;
+
+        if (isResting) {
+          item.el.style.transform = "";
+        } else {
+          const lift = item.isEnvelope ? " translateY(-4px)" : "";
+          item.el.style.transform = `rotateX(${item.curX.toFixed(2)}deg) rotateY(${item.curY.toFixed(2)}deg)${lift}`;
+          item.el.style.setProperty("--glare-x", `${item.glareX.toFixed(1)}%`);
+          item.el.style.setProperty("--glare-y", `${item.glareY.toFixed(1)}%`);
+        }
+      }
+
+      if (needsMore) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function scheduleTick() {
+      if (!rafId) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    // Hỗ trợ nghiêng điện thoại (Gyroscope)
+    let gyroBound = false;
+    function bindGyro() {
+      if (gyroBound) return;
+      gyroBound = true;
+      window.addEventListener(
+        "deviceorientation",
+        (ev) => {
+          if (ev.beta == null || ev.gamma == null) return;
+          // Góc cầm điện thoại tự nhiên khoảng beta ~ 45deg, gamma ~ 0deg
+          const normY = Math.max(-1, Math.min(1, ev.gamma / 28));
+          const normX = Math.max(-1, Math.min(1, (ev.beta - 45) / 28));
+
+          const vh = window.innerHeight || 800;
+          for (const item of targets) {
+            if (item.el.contains(document.activeElement)) continue;
+            const rect = item.el.getBoundingClientRect();
+            const inView = rect.bottom > 0 && rect.top < vh;
+            if (!inView) continue;
+
+            item.tarY = normY * item.maxTilt * 0.85;
+            item.tarX = -normX * item.maxTilt * 0.7;
+            item.glareX = 50 + normY * 38;
+            item.glareY = 50 + normX * 38;
+            item.active = true;
+            item.el.classList.add("is-tilting");
+          }
+          scheduleTick();
+        },
+        { passive: true }
+      );
+    }
+
+    if (typeof window.DeviceOrientationEvent !== "undefined") {
+      if (typeof window.DeviceOrientationEvent.requestPermission === "function") {
+        // iOS 13+: xin quyền nhẹ nhàng ở lần chạm đầu tiên (không cản mở thiệp)
+        const requestIosGyro = () => {
+          window.DeviceOrientationEvent.requestPermission()
+            .then((state) => {
+              if (state === "granted") bindGyro();
+            })
+            .catch(() => {});
+          window.removeEventListener("pointerdown", requestIosGyro);
+        };
+        window.addEventListener("pointerdown", requestIosGyro, { passive: true });
+      } else {
+        bindGyro();
+      }
+    }
+  }
+
+  /* =========================================================
+     9. LIVE COUNTDOWN TIMER TO CEREMONY
+     ========================================================= */
+  function setupCountdown() {
+    const container = document.getElementById("inv-countdown");
+    const grid = document.getElementById("countdown-grid");
+    const finishedEl = document.getElementById("countdown-finished");
+    const daysEl = document.getElementById("cd-days");
+    const hoursEl = document.getElementById("cd-hours");
+    const minutesEl = document.getElementById("cd-minutes");
+    const secondsEl = document.getElementById("cd-seconds");
+
+    if (!container || !grid || !daysEl || !hoursEl || !minutesEl || !secondsEl) {
+      return;
+    }
+
+    const targetIso =
+      cfg.invitation?.countdownTarget || "2026-12-27T13:00:00+07:00";
+    const targetMs = new Date(targetIso).getTime();
+    if (Number.isNaN(targetMs)) {
+      container.style.display = "none";
+      return;
+    }
+
+    const finishedText =
+      cfg.invitation?.countdownFinishedText || "Buổi lễ tốt nghiệp đã bắt đầu!";
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    let timerId = null;
+
+    function update() {
+      const diff = targetMs - Date.now();
+      if (diff <= 0) {
+        grid.style.display = "none";
+        if (finishedEl) {
+          finishedEl.textContent = finishedText;
+          finishedEl.style.display = "block";
+        }
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        return;
+      }
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      daysEl.textContent = pad(days);
+      hoursEl.textContent = pad(hours);
+      minutesEl.textContent = pad(minutes);
+      secondsEl.textContent = pad(seconds);
+    }
+
+    update();
+    timerId = setInterval(update, 1000);
+  }
+
+  /* =========================================================
      INIT
      ========================================================= */
   function init() {
@@ -881,6 +1399,8 @@
     setupRsvpForm();
     setupSparkles();
     setupMusicPlayer();
+    setup3DTilt();
+    setupCountdown();
 
     // Render lace frames after layout & fonts settle
     renderAllLaceFrames();

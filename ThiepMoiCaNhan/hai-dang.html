@@ -20,7 +20,7 @@
       rel="stylesheet"
     />
 
-    <link rel="stylesheet" href="../styles.css?v=15" />
+    <link rel="stylesheet" href="../styles.css?v=18" />
   </head>
   <body>
     <div class="ambient-backdrop" aria-hidden="true"></div>
@@ -284,6 +284,40 @@
                 <div class="date-side" id="inv-time">16:30 - 18:30</div>
               </div>
               <div class="date-year" id="inv-year">2026</div>
+            </div>
+
+            <!-- Live Countdown Timer to 13:00 27/12/2026 -->
+            <div
+              class="countdown-block"
+              id="inv-countdown"
+              aria-label="Đếm ngược đến buổi lễ tốt nghiệp"
+            >
+              <div class="countdown-grid" id="countdown-grid">
+                <div class="countdown-cell">
+                  <span class="countdown-value" id="cd-days">00</span>
+                  <span class="countdown-unit">Ngày</span>
+                </div>
+                <span class="countdown-sep" aria-hidden="true">:</span>
+                <div class="countdown-cell">
+                  <span class="countdown-value" id="cd-hours">00</span>
+                  <span class="countdown-unit">Giờ</span>
+                </div>
+                <span class="countdown-sep" aria-hidden="true">:</span>
+                <div class="countdown-cell">
+                  <span class="countdown-value" id="cd-minutes">00</span>
+                  <span class="countdown-unit">Phút</span>
+                </div>
+                <span class="countdown-sep" aria-hidden="true">:</span>
+                <div class="countdown-cell">
+                  <span class="countdown-value" id="cd-seconds">00</span>
+                  <span class="countdown-unit">Giây</span>
+                </div>
+              </div>
+              <p
+                class="countdown-finished"
+                id="countdown-finished"
+                style="display: none"
+              ></p>
             </div>
 
             <p class="venue-text" id="inv-venue">
@@ -580,8 +614,8 @@
       </section>
     </main>
 
-    <script src="../config.js?v=16"></script>
+    <script src="../config.js?v=19"></script>
     <script>window.GUEST_INVITE = {"name": "Hải Đăng", "assetBase": "../"};</script>
-    <script src="../app.js?v=16"></script>
+    <script src="../app.js?v=19"></script>
   </body>
 </html>

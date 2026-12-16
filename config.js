@@ -46,6 +46,8 @@ window.INVITATION_CONFIG = {
       timeRange: "13:00 - 15:00",
       year: "2026",
     },
+    countdownTarget: "2026-12-27T13:00:00+07:00",
+    countdownFinishedText: "Buổi lễ tốt nghiệp đã bắt đầu!",
     venue: "Trường Đại học Giao thông vận tải TP.HCM",
     heartsCount: 8,
   },
